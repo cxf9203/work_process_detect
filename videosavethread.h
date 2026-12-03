@@ -28,6 +28,7 @@ public slots:
 
 signals:
     void sendQStringtoMain(const QString &message);
+    void stopRecordingFinished();
 
 private:
     QThread m_thread;

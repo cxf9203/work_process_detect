@@ -141,4 +141,6 @@ void VideoSaveThread::doStopRecording(bool save)
 
     isRecording = false;
     qDebug() << "Stopped recording:" << originalPath << "and" << resultPath;
+
+    emit stopRecordingFinished();
 }
