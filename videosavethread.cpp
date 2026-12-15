@@ -47,11 +47,6 @@ bool VideoSaveThread::isRecordEnabled()
     return recordVideoEnabled;
 }
 
-bool VideoSaveThread::recording()
-{
-    return isRecording;
-}
-
 void VideoSaveThread::doStartRecording(const cv::Mat &originalFrame, const cv::Mat &resultFrame, const QString &timestamp)
 {
     if (isRecording)

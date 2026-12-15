@@ -382,14 +382,18 @@ void Camera::run()
                     {
                         currentVideoTimestamp = QDateTime::currentDateTime().toString("yyyyMMddhhmmss_zzz");
                         emit sigStartRecording(original_image, BGR_image, currentVideoTimestamp);
+                        recording = true;
                     }
                     else
                         currentVideoTimestamp.clear();
                 }
 
-                if (!videoSaveThread->isRecordEnabled() && videoSaveThread->recording())
+                if (!videoSaveThread->isRecordEnabled() && recording)
+                {
                     emit sigStopRecording(false);
-                else if (videoSaveThread->recording())
+                    recording = false;
+                }
+                else if (recording)
                     emit sigWriteFrame(original_image, BGR_image);
 
                 if (cur_keti == 0 && last_keti == 1)
@@ -409,12 +413,14 @@ void Camera::run()
                             errorDetails.append("actions NG");
                         QString logMsg = QString("ERROR | %1").arg(errorDetails.join(", "));
                         emit sigStopRecording(hasError);
+                        recording = false;
                         if (saveErrorLogEnabled)
                             saveErrorLog(logMsg);
                     }
                     else
                     {
                         emit sigStopRecording(hasError);
+                        recording = false;
                     }
                     emit updateStatistics(!hasError);
                 }
@@ -473,6 +479,7 @@ void Camera::run()
 
         emit finishedthread();
         emit sigStopRecording(false);
+        recording = false;
 
         if (useLocalVideo)
             emit sendQStringtoMain("Local video closed");
@@ -785,9 +792,7 @@ void Camera::saveErrorLog(const QString &message)
         QString formattedTime = ts.mid(0, 4) + "-" + ts.mid(4, 2) + "-" + ts.mid(6, 2) + " " + ts.mid(8, 2) + ":" + ts.mid(10, 2) + ":" + ts.mid(12, 2) + "." + ts.mid(15, 3);
         out << formattedTime << " | " << message << "\n";
         file.close();
-        // 未在录制时（如未启用录像）无视频拷贝可等待，立即刷新日志
-        if (!videoSaveThread->recording())
-            emit logFileChanged();
+        emit logFileChanged();
     }
 }
 

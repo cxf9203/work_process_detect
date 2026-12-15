@@ -158,6 +158,7 @@ private:
     std::deque<bool> keti_history; // 存储最近 KETI_WINDOW_SIZE 个壳体检测结果
     const int KETI_WINDOW_SIZE = 4; // 滑动窗口大小
     const int KETI_THRESHOLD = 2; // 判定壳体存在的阈值
+    bool recording = false;
     QString currentVideoTimestamp; // 当前录制时间戳（用于日志）
     QString baseVideoPath = QCoreApplication::applicationDirPath() + "/saved_videos/";
     // 视频录制/保存线程（独立于相机线程，避免IO阻塞画面）

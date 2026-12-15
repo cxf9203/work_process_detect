@@ -19,7 +19,6 @@ public:
     void setSaveErrorVideo(bool enable); // 设置是否保存错误视频
     void setForceSaveVideo(bool enable); // 设置是否强制保存视频
     bool isRecordEnabled(); // 是否录制视频
-    bool recording(); // 是否正在录制视频
 
 public slots:
     void doStartRecording(const cv::Mat &originalFrame, const cv::Mat &resultFrame, const QString &timestamp); // 开始录制视频
