@@ -88,7 +88,7 @@ signals:
     void sendNumber(QString str_chilun_num, QString str_luosi_num);
     void finishedthread();
     void updateLabelState(bool p1, bool p2, bool p3);
-    void logFileChanged();
+    void refreshLogView();
     void updateStatistics(bool result);
     void send_connectstate(bool state);
     // 视频录制线程控制信号（跨线程，自动排队到保存线程执行）

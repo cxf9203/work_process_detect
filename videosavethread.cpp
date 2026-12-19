@@ -122,7 +122,10 @@ void VideoSaveThread::doStopRecording(bool save)
     };
 
     if (saveErrorVideoEnabled && save)
+    {
         copyToPairDirs(baseVideoPath + QDateTime::currentDateTime().toString("yyyyMMdd") + "/", "original_error", "result_error", "Error videos saved: ");
+        emit errorVideoSaved();
+    }
 
     if (recordVideoEnabled && forceSaveVideo)
         copyToPairDirs(baseVideoPath + "/force_save/", "original_force", "result_force", "Force saved videos: ");
@@ -136,6 +139,4 @@ void VideoSaveThread::doStopRecording(bool save)
 
     isRecording = false;
     qDebug() << "Stopped recording:" << originalPath << "and" << resultPath;
-
-    emit stopRecordingFinished();
 }

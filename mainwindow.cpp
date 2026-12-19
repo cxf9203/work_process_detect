@@ -40,7 +40,7 @@ MainWindow::MainWindow(QWidget *parent)
     // connect(cam, &Camera::finished, cam, &QObject::deleteLater); // 在空闲时间删除线程对象，执行后将不能在用start方法启动线程
     connect(cam, &Camera::send_connectstate, this, &MainWindow::receive_connectstate, Qt::QueuedConnection);
     connect(cam, &Camera::updateLabelState, this, &MainWindow::updateLabelState, Qt::QueuedConnection);
-    connect(cam, &Camera::logFileChanged, this, &MainWindow::onLogFileChanged, Qt::QueuedConnection);
+    connect(cam, &Camera::refreshLogView, this, &MainWindow::onRefreshLogView, Qt::QueuedConnection);
     connect(cam, &Camera::updateStatistics, this, &MainWindow::updateStatistics, Qt::QueuedConnection);
     connect(cam, &Camera::sendQImgToAutoMain, this, &MainWindow::receiveslotQImg, Qt::QueuedConnection);
     connect(cam, &Camera::updateActionState, this, &MainWindow::getActionState, Qt::QueuedConnection);
@@ -1379,7 +1379,7 @@ void MainWindow::updateLabelState(bool p1Detected, bool p2Detected, bool p3Detec
     }
 }
 
-void MainWindow::onLogFileChanged()
+void MainWindow::onRefreshLogView()
 {
     if (historyWindow)
         loadHistoryList();

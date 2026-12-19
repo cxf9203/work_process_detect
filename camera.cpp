@@ -64,7 +64,7 @@ Camera::Camera(QObject *parent)
     connect(this, &Camera::sigWriteFrame, videoSaveThread, &VideoSaveThread::doWriteFrame, Qt::QueuedConnection);
     connect(this, &Camera::sigStopRecording, videoSaveThread, &VideoSaveThread::doStopRecording, Qt::QueuedConnection);
     // 视频拷贝完成后由保存线程触发日志刷新
-    connect(videoSaveThread, &VideoSaveThread::stopRecordingFinished, this, &Camera::logFileChanged, Qt::DirectConnection);
+    connect(videoSaveThread, &VideoSaveThread::errorVideoSaved, this, &Camera::refreshLogView, Qt::DirectConnection);
 }
 
 Camera::~Camera()
@@ -792,7 +792,7 @@ void Camera::saveErrorLog(const QString &message)
         QString formattedTime = ts.mid(0, 4) + "-" + ts.mid(4, 2) + "-" + ts.mid(6, 2) + " " + ts.mid(8, 2) + ":" + ts.mid(10, 2) + ":" + ts.mid(12, 2) + "." + ts.mid(15, 3);
         out << formattedTime << " | " << message << "\n";
         file.close();
-        emit logFileChanged();
+        emit refreshLogView();
     }
 }
 

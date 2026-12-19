@@ -27,7 +27,7 @@ public slots:
 
 signals:
     void sendQStringtoMain(const QString &message);
-    void stopRecordingFinished();
+    void errorVideoSaved();
 
 private:
     QThread m_thread;
