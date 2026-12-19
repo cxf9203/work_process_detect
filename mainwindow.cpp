@@ -1043,6 +1043,29 @@ void MainWindow::ensureStatCsvExists()
                 return;
         }
     }
+    QString tmpPath = statFilePath + ".tmp";
+    QFile tmpFile(tmpPath);
+    if (tmpFile.exists())
+    {
+        if (tmpFile.open(QIODevice::ReadOnly | QIODevice::Text))
+        {
+            QTextStream in(&tmpFile);
+            QString firstLine = in.readLine().trimmed();
+            tmpFile.close();
+            if (firstLine == kCsvHeader)
+            {
+                QFile::remove(statFilePath);
+                if (QFile::rename(tmpPath, statFilePath))
+                {
+                    qDebug() << "ensureStatCsvExists: recovered from temp file";
+                    return;
+                }
+                qDebug() << "ensureStatCsvExists: rename failed, keeping temp file";
+                return;
+            }
+        }
+        QFile::remove(tmpPath);
+    }
     if (!file.open(QIODevice::WriteOnly | QIODevice::Text))
     {
         qDebug() << "ensureStatCsvExists: cannot create" << statFilePath << file.errorString();
@@ -1237,20 +1260,41 @@ void MainWindow::saveTodayRowToCsv()
     }
     double sumRate = sumTotal > 0 ? static_cast<double>(sumGood) / sumTotal * 100.0 : 0.0;
 
-    if (!file.open(QIODevice::WriteOnly | QIODevice::Text))
+    QString historyLine = QString("%1,%2,%3,%4").arg(kCsvHistoryMarker).arg(sumGood).arg(sumTotal).arg(sumRate, 0, 'f', 2);
+    if (!writeStatFileAtomically(header, rows, historyLine))
     {
-        qDebug() << "saveTodayRowToCsv: cannot write" << statFilePath << file.errorString();
+        qDebug() << "saveTodayRowToCsv: atomic write failed" << statFilePath;
         return;
     }
-    QTextStream out(&file);
-    out << header << "\n";
-    for (const QString &r : rows)
-        out << r << "\n";
-    out << QString("%1,%2,%3,%4\n").arg(kCsvHistoryMarker).arg(sumGood).arg(sumTotal).arg(sumRate, 0, 'f', 2);
-    file.close();
 
     if (csvDialog && csvDialog->isVisible())
         fillCsvTable();
+}
+
+bool MainWindow::writeStatFileAtomically(const QString &header, const QStringList &rows, const QString &historyLine)
+{
+    QString tmpPath = statFilePath + ".tmp";
+    QFile tmpFile(tmpPath);
+    if (!tmpFile.open(QIODevice::WriteOnly | QIODevice::Text))
+    {
+        qDebug() << "writeStatFileAtomically: cannot open temp file" << tmpPath << tmpFile.errorString();
+        return false;
+    }
+    QTextStream out(&tmpFile);
+    out << header << "\n";
+    for (const QString &r : rows)
+        out << r << "\n";
+    if (!historyLine.isEmpty())
+        out << historyLine << "\n";
+    tmpFile.close();
+
+    QFile::remove(statFilePath);
+    if (!QFile::rename(tmpPath, statFilePath))
+    {
+        qDebug() << "writeStatFileAtomically: rename failed, keeping temp file";
+        return false;
+    }
+    return true;
 }
 
 void MainWindow::loadStatsFromCsv()
@@ -1830,16 +1874,11 @@ void MainWindow::on_btn_history_rst_clicked()
         newRows << todayStr + ",0,0,0.00";
     }
 
-    if (!file.open(QIODevice::WriteOnly | QIODevice::Text))
+    if (!writeStatFileAtomically(header, newRows, QString()))
     {
-        qDebug() << "on_btn_history_rst_clicked: cannot write" << statFilePath << file.errorString();
+        qDebug() << "on_btn_history_rst_clicked: atomic write failed" << statFilePath;
         return;
     }
-    QTextStream out(&file);
-    out << header << "\n";
-    for (const QString &row : newRows)
-        out << row << "\n";
-    file.close();
 
     saveTodayRowToCsv();
     loadStatsFromCsv();

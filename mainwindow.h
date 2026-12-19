@@ -60,6 +60,7 @@ public slots:
     bool isValidCsvRow(const QString &line); // 判断 CSV 行是否为有效行（日期/标记）
     void fillCsvTable(); // 将 CSV 数据填充到详情表格
     void saveTodayRowToCsv(); // 将今日统计行追加写入 CSV
+    bool writeStatFileAtomically(const QString &header, const QStringList &rows, const QString &historyLine); // 原子写入统计 CSV
     void loadStatsFromCsv(); // 从 CSV 加载历史/今日统计到 UI
     void receiveslotQImg(QImage img);
     void receivefinish();
