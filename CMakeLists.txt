@@ -106,6 +106,7 @@ target_include_directories(${PROJECT_NAME} PRIVATE
     "D:/libmodbus_dll/include"
     "D:/C++Projects/CH-HCNetSDKV6.1.9.48_build20230410_win64_20250312151005/CH-HCNetSDKV6.1.9.48_build20230410_win64/include"
     "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.2/include"
+    "D:/MVS/MVS/Development/Includes"
 )
 
 # 通用库路径
@@ -114,6 +115,7 @@ target_link_directories(${PROJECT_NAME} PRIVATE
     "D:/libmodbus_dll/lib"
     "D:/C++Projects/CH-HCNetSDKV6.1.9.48_build20230410_win64_20250312151005/CH-HCNetSDKV6.1.9.48_build20230410_win64/lib"
     "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.2/lib/x64"
+    "D:/MVS/MVS/Development/Libraries/win64"
 )
 
 # 通用库
@@ -129,6 +131,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     HCCore
     HCNetSDK
     PlayCtrl
+    MvCameraControl
 )
 
 # 根据后端添加特定依赖

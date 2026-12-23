@@ -126,7 +126,8 @@ make
 - Visual Studio 2022 或 2019 (支持C++17)
 - OpenCV 4.7 (CUDA 版本)
 - libmodbus
-- 海康威视 HCNetSDK
+- 海康威视 HCNetSDK（监控相机）
+- 海康威视 MVS SDK（工业相机，GigE/USB）
 - TensorRT 后端：TensorRT 8.6.1.6 + CUDA 12.2
 - OpenVINO 后端：OpenVINO 2025.0
 

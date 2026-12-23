@@ -10,7 +10,8 @@
                 "D:/openvino_toolkit_windows_2025.0.0.17942.1f68be9f594_x86_64/runtime/include/**",
                 "D:/C++Projects/CH-HCNetSDKV6.1.9.48_build20230410_win64_20250312151005/CH-HCNetSDKV6.1.9.48_build20230410_win64/include/**",
                 "D:/Qt/5.14.2/msvc2017_64/include/**",
-                "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.2/include/**"
+                "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.2/include/**",
+                "D:/MVS/MVS/Development/Includes/**"
             ],
             "defines": [
                 "_DEBUG",

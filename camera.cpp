@@ -10,6 +10,7 @@
 #include <QFile>
 
 std::queue<cv::Mat> Camera::gImage;
+bool Camera::m_mvccDeviceLost = false;
 LONG g_nPort = -1; // 初始化为-1表示未获取端口
 LONG nUser = 1;
 QMutex queueMutex;
@@ -52,6 +53,93 @@ void CALLBACK g_RealDataCallBack_V30(LONG lPlayHandle, DWORD dwDataType, BYTE *p
             }
         }
     }
+}
+
+// 海康工业相机 MV_CC 图像回调函数
+void CALLBACK Camera::MvccImageCallBack(unsigned char *pData, MV_FRAME_OUT_INFO_EX *pFrameInfo, void *pUser)
+{
+    if (pFrameInfo == NULL || pData == NULL)
+        return;
+
+    cv::Mat imageMat;
+    int width = pFrameInfo->nWidth;
+    int height = pFrameInfo->nHeight;
+
+    switch (pFrameInfo->enPixelType)
+    {
+    case PixelType_Gvsp_Mono8:
+    {
+        imageMat = cv::Mat(height, width, CV_8UC1, pData);
+        cv::cvtColor(imageMat, imageMat, cv::COLOR_GRAY2BGR);
+        break;
+    }
+    case PixelType_Gvsp_RGB8_Packed:
+    {
+        imageMat = cv::Mat(height, width, CV_8UC3, pData);
+        cv::cvtColor(imageMat, imageMat, cv::COLOR_RGB2BGR);
+        break;
+    }
+    case PixelType_Gvsp_BGR8_Packed:
+    {
+        imageMat = cv::Mat(height, width, CV_8UC3, pData);
+        break;
+    }
+    case PixelType_Gvsp_BayerRG8:
+    {
+        cv::Mat gray(height, width, CV_8UC1, pData);
+        cv::cvtColor(gray, imageMat, cv::COLOR_BayerBG2BGR);
+        break;
+    }
+    case PixelType_Gvsp_BayerRG10:
+    {
+        cv::Mat gray16(height, width, CV_16UC1, pData);
+        cv::Mat gray8;
+        gray16.convertTo(gray8, CV_8UC1, 1.0 / 4.0);
+        cv::cvtColor(gray8, imageMat, cv::COLOR_BayerBG2BGR);
+        break;
+    }
+    case PixelType_Gvsp_BayerRG12:
+    {
+        cv::Mat gray16(height, width, CV_16UC1, pData);
+        cv::Mat gray8;
+        gray16.convertTo(gray8, CV_8UC1, 1.0 / 16.0);
+        cv::cvtColor(gray8, imageMat, cv::COLOR_BayerBG2BGR);
+        break;
+    }
+    case PixelType_Gvsp_YUV422_YUYV_Packed:
+    {
+        cv::Mat yuv(height, width, CV_8UC2, pData);
+        cv::cvtColor(yuv, imageMat, cv::COLOR_YUV2BGR_YUYV);
+        break;
+    }
+    case PixelType_Gvsp_YUV422_Packed:
+    {
+        cv::Mat yuv(height, width, CV_8UC2, pData);
+        cv::cvtColor(yuv, imageMat, cv::COLOR_YUV2BGR_UYVY);
+        break;
+    }
+    default:
+        qDebug() << "MVCC unsupported pixel format:" << pFrameInfo->enPixelType;
+        return;
+    }
+
+    QMutexLocker locker(&queueMutex);
+    if (Camera::gImage.size() > 5)
+    {
+        Camera::gImage.pop();
+    }
+    Camera::gImage.push(imageMat.clone());
+}
+
+void CALLBACK Camera::MvccExceptionCallBack(unsigned int nMsgType, void *pUser)
+{
+    if (nMsgType == MV_EXCEPTION_DEV_DISCONNECT)
+    {
+        Camera::m_mvccDeviceLost = true;
+        qDebug() << "MVCC ExceptionCallBack: device disconnected!";
+    }
+    else
+        qDebug() << QString("MVCC ExceptionCallBack: nMsgType [0x%1]").arg(nMsgType, 0, 16);
 }
 
 Camera::Camera(QObject *parent)
@@ -115,14 +203,14 @@ void Camera::run()
     yoloV8->enableLuosiROI(useLuosiROI);
     yoloV8->setLuosiROIs(luosiROIs);
 
-    bool useLocalVideo = settings.value("useLocalVideo").toBool();
+    m_cameraMode = static_cast<CameraMode>(settings.value("cameraMode", static_cast<int>(CAMERA_MODE_HCNET)).toInt());
     QString videoPath = settings.value("videoPath").toString();
     QString cameraIp = settings.value("cameraIp").toString();
     int cameraPort = settings.value("cameraPort").toInt();
     QString cameraUsername = settings.value("cameraUsername").toString();
     QString cameraPassword = settings.value("cameraPassword").toString();
 
-    if (useLocalVideo)
+    if (m_cameraMode == CAMERA_MODE_LOCAL_VIDEO)
     {
         // 本地视频模式
         emit sendQStringtoMain("Using local video mode...");
@@ -134,10 +222,10 @@ void Camera::run()
         }
         emit sendQStringtoMain("Local video opened successfully");
     }
-    else
+    else if (m_cameraMode == CAMERA_MODE_HCNET)
     {
-        // 真实相机模式
-        emit sendQStringtoMain("Using real camera mode...");
+        // 海康监控相机模式 (HCNetSDK)
+        emit sendQStringtoMain("Using HCNetSDK camera mode...");
 
         // 清空图像队列（清除上次运行残留帧）
         {
@@ -250,6 +338,16 @@ void Camera::run()
             emit sendQStringtoMain("RealPlay started successfully");
         }
     }
+    else if (m_cameraMode == CAMERA_MODE_MVCC)
+    {
+        // 海康工业相机模式 (MV_CC / MVS SDK)
+        emit sendQStringtoMain("Using Hikvision Industrial Camera MV_CC mode...");
+        if (!initMvcc())
+        {
+            emit finishedthread();
+            return;
+        }
+    }
 
     keti_history.clear(); // 清空队列
     last_keti = 0; // 重置计数器
@@ -262,7 +360,7 @@ void Camera::run()
             QThread::msleep(30); // 延时
             if (Camera_thread_flag)
                 break;
-            if (useLocalVideo)
+            if (m_cameraMode == CAMERA_MODE_LOCAL_VIDEO)
             {
                 // 从本地视频读取帧
                 cap >> BGR_image;
@@ -292,6 +390,15 @@ void Camera::run()
             else
             {
                 // 从真实相机获取帧
+                if (m_cameraMode == CAMERA_MODE_MVCC)
+                {
+                    if (!isMvccConnected())
+                    {
+                        reconnectMvcc();
+                        QThread::msleep(3000);
+                        continue;
+                    }
+                }
                 QMutexLocker locker(&queueMutex);
                 if (Camera::gImage.empty())
                     continue;
@@ -299,7 +406,6 @@ void Camera::run()
                 Camera::gImage.pop();
             }
             // 图像处理
-            output = false;
             // 处理检测到的工序
             try
             {
@@ -451,19 +557,15 @@ void Camera::run()
             emit sendQImgToAutoMain(IMG);
         }
 
-        if (useLocalVideo)
+        if (m_cameraMode == CAMERA_MODE_LOCAL_VIDEO)
         {
             // 本地视频模式清理
             cap.release();
         }
-        else
+        else if (m_cameraMode == CAMERA_MODE_HCNET)
         {
-            // 真实相机模式清理
-            // 结束停止采集
-            // 先停止预览
+            // 海康监控相机模式 (HCNetSDK) 清理
             NET_DVR_StopRealPlay(lUserID);
-
-            // 停止播放库
             if (g_nPort != -1)
             {
                 PlayM4_Stop(g_nPort);
@@ -471,20 +573,25 @@ void Camera::run()
                 PlayM4_FreePort(g_nPort);
                 g_nPort = -1;
             }
-
-            // 发送停采命令
             NET_DVR_Logout(lUserID);
             NET_DVR_Cleanup();
+        }
+        else if (m_cameraMode == CAMERA_MODE_MVCC)
+        {
+            // 海康工业相机模式 (MV_CC / MVS SDK) 清理
+            cleanupMvcc();
         }
 
         emit finishedthread();
         emit sigStopRecording(false);
         recording = false;
 
-        if (useLocalVideo)
+        if (m_cameraMode == CAMERA_MODE_LOCAL_VIDEO)
             emit sendQStringtoMain("Local video closed");
-        else
-            emit sendQStringtoMain("Camera closed");
+        else if (m_cameraMode == CAMERA_MODE_HCNET)
+            emit sendQStringtoMain("HCNetSDK camera closed");
+        else if (m_cameraMode == CAMERA_MODE_MVCC)
+            emit sendQStringtoMain("MVCC camera closed");
     }
     catch (std::exception &e)
     {
@@ -559,6 +666,197 @@ void Camera::disconnectPLC()
         emit sendQStringtoMain("plc already disconnected");
     }
     emit send_connectstate(false);
+}
+
+bool Camera::initMvcc()
+{
+    Camera::m_mvccDeviceLost = false;
+    int nRet = MV_OK;
+
+    QSettings settings(iniFilePath, QSettings::IniFormat);
+    QString mvccSerialNumber = settings.value("mvccSerialNumber").toString();
+    QString mvccIp = settings.value("mvccIp").toString();
+
+    // 清空图像队列（清除上次运行残留帧）
+    {
+        QMutexLocker locker(&queueMutex);
+        std::queue<cv::Mat>().swap(Camera::gImage);
+    }
+
+    // 枚举设备
+    MV_CC_DEVICE_INFO_LIST stDeviceList;
+    memset(&stDeviceList, 0, sizeof(MV_CC_DEVICE_INFO_LIST));
+    nRet = MV_CC_EnumDevices(MV_GIGE_DEVICE | MV_USB_DEVICE, &stDeviceList);
+    if (nRet != MV_OK || stDeviceList.nDeviceNum == 0)
+    {
+        emit sendQStringtoMain(QString("MVCC EnumDevices fail or no device! nRet [0x%1]").arg(nRet, 0, 16));
+        return false;
+    }
+    qDebug() << "MVCC found" << stDeviceList.nDeviceNum << "device(s)";
+
+    // 构造目标设备信息
+    MV_CC_DEVICE_INFO stDevInfo = {0};
+    bool deviceFound = false;
+
+    if (!mvccSerialNumber.isEmpty())
+    {
+        // 按序列号匹配
+        for (unsigned int i = 0; i < stDeviceList.nDeviceNum; ++i)
+        {
+            MV_CC_DEVICE_INFO *pDevInfo = stDeviceList.pDeviceInfo[i];
+            if (pDevInfo->nTLayerType == MV_GIGE_DEVICE)
+            {
+                QString sn = QString::fromUtf8(reinterpret_cast<const char *>(pDevInfo->SpecialInfo.stGigEInfo.chSerialNumber));
+                if (sn == mvccSerialNumber)
+                {
+                    stDevInfo = *pDevInfo;
+                    deviceFound = true;
+                    break;
+                }
+            }
+            else if (pDevInfo->nTLayerType == MV_USB_DEVICE)
+            {
+                QString sn = QString::fromUtf8(reinterpret_cast<const char *>(pDevInfo->SpecialInfo.stUsb3VInfo.chSerialNumber));
+                if (sn == mvccSerialNumber)
+                {
+                    stDevInfo = *pDevInfo;
+                    deviceFound = true;
+                    break;
+                }
+            }
+        }
+    }
+    else if (!mvccIp.isEmpty())
+    {
+        // 按IP匹配 (仅GigE)
+        auto parseIP = [](const QString &ip) -> unsigned int
+        {
+            QStringList parts = ip.split(".");
+            if (parts.size() != 4)
+                return 0;
+            return (parts[0].toUInt() << 24) | (parts[1].toUInt() << 16) | (parts[2].toUInt() << 8) | parts[3].toUInt();
+        };
+        unsigned int targetIp = parseIP(mvccIp);
+        for (unsigned int i = 0; i < stDeviceList.nDeviceNum; ++i)
+        {
+            MV_CC_DEVICE_INFO *pDevInfo = stDeviceList.pDeviceInfo[i];
+            if (pDevInfo->nTLayerType == MV_GIGE_DEVICE && pDevInfo->SpecialInfo.stGigEInfo.nCurrentIp == targetIp)
+            {
+                stDevInfo = *pDevInfo;
+                deviceFound = true;
+                break;
+            }
+        }
+    }
+
+    if (!deviceFound)
+    {
+        // 未找到匹配设备
+        emit sendQStringtoMain("MVCC no matching device found, please check mvccSerialNumber or mvccIp in config");
+        return false;
+    }
+
+    // 创建句柄
+    nRet = MV_CC_CreateHandle(&m_mvccHandle, &stDevInfo);
+    if (nRet != MV_OK)
+    {
+        emit sendQStringtoMain(QString("MVCC CreateHandle fail! nRet [0x%1]").arg(nRet, 0, 16));
+        return false;
+    }
+
+    // 优化 GigE 包大小（必须在 OpenDevice 之前）
+    if (stDevInfo.nTLayerType == MV_GIGE_DEVICE)
+    {
+        int nPacketSize = MV_CC_GetOptimalPacketSize(m_mvccHandle);
+        if (nPacketSize > 0)
+            MV_CC_SetIntValue(m_mvccHandle, "GevSCPSPacketSize", nPacketSize);
+    }
+
+    // 打开设备
+    nRet = MV_CC_OpenDevice(m_mvccHandle);
+    if (nRet != MV_OK)
+    {
+        emit sendQStringtoMain(QString("MVCC OpenDevice fail! nRet [0x%1]").arg(nRet, 0, 16));
+        MV_CC_DestroyHandle(m_mvccHandle);
+        m_mvccHandle = NULL;
+        return false;
+    }
+    emit sendQStringtoMain("MVCC device opened successfully");
+
+    // 设置触发模式为连续采集 (off)
+    nRet = MV_CC_SetEnumValue(m_mvccHandle, "TriggerMode", MV_TRIGGER_MODE_OFF);
+    if (nRet != MV_OK)
+        qDebug() << QString("MVCC Set TriggerMode=Off warn nRet [0x%1]").arg(nRet, 0, 16);
+
+    // 注册图像回调
+    nRet = MV_CC_RegisterImageCallBackEx(m_mvccHandle, &Camera::MvccImageCallBack, nullptr);
+    if (nRet != MV_OK)
+    {
+        emit sendQStringtoMain(QString("MVCC RegisterImageCallBack fail! nRet [0x%1]").arg(nRet, 0, 16));
+        MV_CC_CloseDevice(m_mvccHandle);
+        MV_CC_DestroyHandle(m_mvccHandle);
+        m_mvccHandle = NULL;
+        return false;
+    }
+
+    // 注册异常消息回调（含设备掉线通知）
+    MV_CC_RegisterExceptionCallBack(m_mvccHandle, &Camera::MvccExceptionCallBack, nullptr);
+
+    // 开始取流
+    nRet = MV_CC_StartGrabbing(m_mvccHandle);
+    if (nRet != MV_OK)
+    {
+        emit sendQStringtoMain(QString("MVCC StartGrabbing fail! nRet [0x%1]").arg(nRet, 0, 16));
+        MV_CC_CloseDevice(m_mvccHandle);
+        MV_CC_DestroyHandle(m_mvccHandle);
+        m_mvccHandle = NULL;
+        return false;
+    }
+    emit sendQStringtoMain("MVCC StartGrabbing success");
+    return true;
+}
+
+void Camera::cleanupMvcc()
+{
+    if (m_mvccHandle != NULL)
+    {
+        MV_CC_StopGrabbing(m_mvccHandle);
+        MV_CC_RegisterImageCallBackEx(m_mvccHandle, NULL, NULL);
+        MV_CC_RegisterExceptionCallBack(m_mvccHandle, NULL, NULL);
+        MV_CC_CloseDevice(m_mvccHandle);
+        MV_CC_DestroyHandle(m_mvccHandle);
+        m_mvccHandle = NULL;
+    }
+}
+
+bool Camera::isMvccConnected()
+{
+    if (m_mvccHandle == NULL)
+    {
+        qDebug() << "MVCC isMvccConnected: handle is NULL";
+        return false;
+    }
+
+    if (Camera::m_mvccDeviceLost)
+    {
+        qDebug() << "MVCC isMvccConnected: device lost flag set";
+        return false;
+    }
+
+    return true;
+}
+
+bool Camera::reconnectMvcc()
+{
+    emit sendQStringtoMain("MVCC reconnecting...");
+    cleanupMvcc();
+    if (!initMvcc())
+    {
+        emit sendQStringtoMain("MVCC reconnect failed, will retry on next check");
+        return false;
+    }
+    emit sendQStringtoMain("MVCC reconnected successfully");
+    return true;
 }
 
 void Camera::resetDetectionState()

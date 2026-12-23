@@ -20,7 +20,15 @@
 #include <HCNetSDK.h>
 #include <plaympeg4.h>
 #include <PlayM4.h>
+#include <MvCameraControl.h>
 #include "videosavethread.h"
+
+enum CameraMode
+{
+    CAMERA_MODE_LOCAL_VIDEO = 0,
+    CAMERA_MODE_HCNET = 1,
+    CAMERA_MODE_MVCC = 2
+};
 
 struct LuosiROIConfig
 {
@@ -41,8 +49,15 @@ public:
     Camera(QObject *parent = nullptr);
     ~Camera();
     static std::queue<cv::Mat> gImage;
-    bool connectPLC();
-    void disconnectPLC();
+    static bool m_mvccDeviceLost;
+    static void CALLBACK MvccImageCallBack(unsigned char *pData, MV_FRAME_OUT_INFO_EX *pFrameInfo, void *pUser);
+    static void CALLBACK MvccExceptionCallBack(unsigned int nMsgType, void *pUser);
+    bool connectPLC(); // 连接PLC
+    void disconnectPLC(); // 断开PLC连接
+    bool initMvcc(); // 初始化MVCC相机
+    void cleanupMvcc(); // 清理MVCC相机资源
+    bool isMvccConnected(); // 检查MVCC相机是否连接
+    bool reconnectMvcc(); // 重新连接MVCC相机
     void resetDetectionState(); // 复位检测状态
     void setProbabilityThreshold(float threshold);
     void setNumberConfig(int chilunNum, int luosiNum, bool chilunLock, bool luosiLock);
@@ -104,20 +119,23 @@ private:
     int id;
     bool cameraOpened = false;
     bool isGrabbingFlag = false;
-    // 连接PLC modbustcp
+    // PLC (ModbusTCP)
     modbus_t *ctx = nullptr;
     int rc;
     uint16_t query[MODBUS_TCP_MAX_ADU_LENGTH];
     uint32_t query32D[MODBUS_TCP_MAX_ADU_LENGTH];
     uint8_t queryM[MODBUS_TCP_MAX_ADU_LENGTH];
+    // 本地视频
     cv::VideoCapture cap;
-    // 登录
+    // HCNetSDK (监控相机)
     NET_DVR_USER_LOGIN_INFO lpLoginInfo = {0};
     NET_DVR_DEVICEINFO_V40 lpDeviceInfo = {0}; // NET_DVR_DEVICEINFO_V40
-    NET_DVR_PREVIEWINFO struPlayInfo;          // NET_DVR_PREVIEWINFO_V30
+    NET_DVR_PREVIEWINFO struPlayInfo; // NET_DVR_PREVIEWINFO_V30
     WORD wPort = 8000;
     LONG lUserID;
-    bool output = false;
+    // MV_CC (工业相机)
+    CameraMode m_cameraMode = CAMERA_MODE_HCNET;
+    void *m_mvccHandle = NULL;
     // 系统状态
     enum ProcessState { WAIT_P1, WAIT_P2, WAIT_P3, COMPLETE, ALARM };
     ProcessState currentState = WAIT_P1;
