@@ -55,6 +55,7 @@ public slots:
     void updateActionConfig(); // 更新动作配置
     void initActionControls(); // 初始化动作控件
     void updateSaveVideoControlsEnabled(); // 依据锁定/录制状态更新保存视频类控件可用性
+    void modifySaveSettingsParameter(QString parameterName, QVariant newValue); // 修改保存设置参数
     void initSaveSettings(); // 初始化保存设置分组
     void ensureStatCsvExists(); // 确保统计 CSV 文件存在
     QString statisticalDate(); // 按当日起始时间计算当前统计日期

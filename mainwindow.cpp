@@ -939,6 +939,14 @@ void MainWindow::updateSaveVideoControlsEnabled()
     ui->checkBox_forceSaveVideo->setEnabled(canEdit);
 }
 
+void MainWindow::modifySaveSettingsParameter(QString parameterName, QVariant newValue)
+{
+    QSettings settings(iniFilePath, QSettings::IniFormat);
+    settings.beginGroup("SaveSettings");
+    settings.setValue(parameterName, newValue);
+    settings.endGroup();
+}
+
 void MainWindow::initSaveSettings()
 {
     QSettings settings(iniFilePath, QSettings::IniFormat);
@@ -968,63 +976,39 @@ void MainWindow::initSaveSettings()
     // 锁定保存设置
     connect(ui->cb_lockSaveSettings, &QCheckBox::toggled, [this](bool checked)
             {
-        QSettings settings(iniFilePath, QSettings::IniFormat);
-        settings.beginGroup("SaveSettings");
-        settings.setValue("lockSaveSettings", checked);
-        settings.endGroup();
-
+        modifySaveSettingsParameter("lockSaveSettings", checked);
         setGroupLocked(ui->groupBox_saveSettings, ui->cb_lockSaveSettings, checked);
         updateSaveVideoControlsEnabled(); });
 
     // 录制视频开关
     connect(ui->checkBox_recordVideo, &QCheckBox::toggled, [this](bool value)
             {
-        QSettings settings(iniFilePath, QSettings::IniFormat);
-        settings.beginGroup("SaveSettings");
-        settings.setValue("recordVideo", value);
-        settings.endGroup();
-
+        modifySaveSettingsParameter("recordVideo", value);
         cam->setRecordVideo(value);
         updateSaveVideoControlsEnabled(); });
 
     // 保存异常视频
     connect(ui->checkBox_saveErrorVideo, &QCheckBox::toggled, [this](bool value)
             {
-        QSettings settings(iniFilePath, QSettings::IniFormat);
-        settings.beginGroup("SaveSettings");
-        settings.setValue("saveErrorVideo", value);
-        settings.endGroup();
-
+        modifySaveSettingsParameter("saveErrorVideo", value);
         cam->setSaveErrorVideo(value); });
 
     // 强制保存视频
     connect(ui->checkBox_forceSaveVideo, &QCheckBox::toggled, [this](bool value)
             {
-        QSettings settings(iniFilePath, QSettings::IniFormat);
-        settings.beginGroup("SaveSettings");
-        settings.setValue("forceSaveVideo", value);
-        settings.endGroup();
-
+        modifySaveSettingsParameter("forceSaveVideo", value);
         cam->setForceSaveVideo(value); });
 
     // 保存异常日志
     connect(ui->checkBox_saveErrorLog, &QCheckBox::toggled, [this](bool value)
             {
-        QSettings settings(iniFilePath, QSettings::IniFormat);
-        settings.beginGroup("SaveSettings");
-        settings.setValue("saveErrorLog", value);
-        settings.endGroup();
-
+        modifySaveSettingsParameter("saveErrorLog", value);
         cam->setSaveErrorLog(value); });
 
     // 当日起始时间
     connect(ui->timeEdit_dayStart, &QTimeEdit::timeChanged, [this](const QTime &time)
             {
-        QSettings settings(iniFilePath, QSettings::IniFormat);
-        settings.beginGroup("SaveSettings");
-        settings.setValue("dayStart", time.toString("HH:mm"));
-        settings.endGroup();
-
+        modifySaveSettingsParameter("dayStart", time.toString("HH:mm"));
         dayStartTime = time;
         loadStatsFromCsv(); });
 }
