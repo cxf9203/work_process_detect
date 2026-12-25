@@ -51,6 +51,7 @@ public slots:
     QVector<int> getEnabledActions(); // 获取启用的动作
     QVector<int> getOrderedActions(); // 获取顺序检测的动作
     void updateOrderStatusLabels(QVector<int> &orderedActions); // 更新顺序状态标签
+    void applyActionConfig(); // 应用动作配置
     void updateActionConfig(); // 更新动作配置
     void initActionControls(); // 初始化动作控件
     void updateSaveVideoControlsEnabled(); // 依据锁定/录制状态更新保存视频类控件可用性

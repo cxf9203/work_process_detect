@@ -773,12 +773,17 @@ void MainWindow::updateOrderStatusLabels(QVector<int> &orderedActions)
     }
 }
 
-void MainWindow::updateActionConfig()
+void MainWindow::applyActionConfig()
 {
-    modifyActionParameter();
     QVector<int> orderedActions = getOrderedActions();
     updateOrderStatusLabels(orderedActions);
     cam->setActionConfig(ui->checkBox_enableAction->isChecked(), getEnabledActions(), ui->checkBox_includeActionInResult->isChecked(), orderedActions);
+}
+
+void MainWindow::updateActionConfig()
+{
+    modifyActionParameter();
+    applyActionConfig();
 }
 
 void MainWindow::initActionControls()
@@ -821,7 +826,7 @@ void MainWindow::initActionControls()
     settings.endGroup();
 
     setGroupLocked(ui->groupBox_actionControl, ui->cb_lockActionControl, lockActionControl);
-    updateActionConfig();
+    applyActionConfig();
 
     // 锁定动作配置
     connect(ui->cb_lockActionControl, &QCheckBox::toggled, [this](bool checked)
