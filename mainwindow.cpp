@@ -10,6 +10,8 @@
 #include <QLineEdit>
 #include <QVideoWidget>
 #include <QFile>
+#include <QDir>
+#include <QFileInfo>
 #include <QHeaderView>
 #include <QMessageBox>
 
@@ -40,6 +42,7 @@ MainWindow::MainWindow(QWidget *parent)
     connect(THREAD1_cam1, &QThread::started, cam, &Camera::run); // 启动线程调用线程类里面的主函数
     connect(cam, &Camera::finished, THREAD1_cam1, &QThread::quit); // 停止线程，线程那边触发会停止（finished），可以再次用start启动
     // connect(cam, &Camera::finished, cam, &QObject::deleteLater); // 在空闲时间删除线程对象，执行后将不能在用start方法启动线程
+    connect(THREAD1_cam1, &QThread::finished, this, &MainWindow::onCameraThreadFinished); // 模型切换后，待相机线程真正退出再重启以重载模型
     connect(cam, &Camera::send_connectstate, this, &MainWindow::receive_connectstate, Qt::QueuedConnection);
     connect(cam, &Camera::updateLabelState, this, &MainWindow::updateLabelState, Qt::QueuedConnection);
     connect(cam, &Camera::refreshLogView, this, &MainWindow::onRefreshLogView, Qt::QueuedConnection);
@@ -170,6 +173,7 @@ void MainWindow::initModelSettingControls()
     settings.beginGroup("Model");
     bool lockModelSetting = settings.value("lockModelSetting").toBool();
     int sliderValue = settings.value("probabilityThreshold").toInt();
+    QString modelPath = settings.value("modelPath").toString();
     settings.endGroup();
 
     ui->cb_lockModelSetting->setChecked(lockModelSetting);
@@ -178,6 +182,28 @@ void MainWindow::initModelSettingControls()
     ui->label_prob_threshold_display->setText(QString("%1").arg(threshold, 0, 'f', 2));
     cam->setProbabilityThreshold(threshold);
     setGroupLocked(ui->groupBox_modelSetting, ui->cb_lockModelSetting, lockModelSetting);
+
+    // 模型切换下拉框
+    QFileInfo info(modelPath);
+    QString dirPath = info.absolutePath();
+    dirPath.replace('\\', '/');
+    QString currentName = info.fileName();
+
+    // 扫描模型目录下的 onnx 文件
+    QStringList models;
+    if (!dirPath.isEmpty())
+        models = QDir(dirPath).entryList({"*.onnx"}, QDir::Files, QDir::Name);
+
+    // 当前模型若不在扫描结果中（如目录不存在），仍加入列表
+    if (!currentName.isEmpty() && !models.contains(currentName))
+        models.prepend(currentName);
+
+    ui->cb_modelSwitch->clear();
+    ui->cb_modelSwitch->addItems(models);
+
+    int index = models.indexOf(currentName);
+    if (index >= 0)
+        ui->cb_modelSwitch->setCurrentIndex(index);
 
     // 锁定模型设置
     connect(ui->cb_lockModelSetting, &QCheckBox::toggled, [this](bool checked)
@@ -193,6 +219,21 @@ void MainWindow::initModelSettingControls()
         float t = value / 100.0f;
         ui->label_prob_threshold_display->setText(QString("%1").arg(t, 0, 'f', 2));
         cam->setProbabilityThreshold(t); });
+
+    // 切换模型：写入配置并重启相机线程立即重载
+    connect(ui->cb_modelSwitch, &QComboBox::currentTextChanged, [this, dirPath](const QString &name)
+            {
+        if (name.isEmpty())
+            return;
+
+        QString newPath = dirPath + "/" + name;
+        modifyIniParameter("Model", "modelPath", newPath);
+
+        if (THREAD1_cam1->isRunning())
+        {
+            m_autoRestartCamera = true;
+            cam->stop_camera();
+        } });
 }
 
 void MainWindow::initNumberSettings()
@@ -1808,6 +1849,15 @@ void MainWindow::showHistoryList()
             speedCombo->setCurrentIndex(index >= 0 ? index : 0);
         }
     }
+}
+
+void MainWindow::onCameraThreadFinished()
+{
+    // 相机线程真正退出后，若标记了模型切换自动重启，则重新启动线程以重载模型
+    if (!m_autoRestartCamera)
+        return;
+    m_autoRestartCamera = false;
+    on_btn_start_clicked();
 }
 
 void MainWindow::receive_connectstate(bool state)

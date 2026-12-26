@@ -8,6 +8,7 @@
 - `mainwindow.h/cpp`: 主窗口类
 - `mainwindow.ui`: UI界面设计文件
 - `camera.h/cpp`: 相机控制类
+- `videosavethread.h/cpp`: 视频录制/保存线程模块
 - `yolov8_common.h/cpp`: YOLOv8 公共基类
 - `yolov8_tensorrt.h/cpp`: YOLOv8 TensorRT 实现
 - `yolov8_openvino.h/cpp`: YOLOv8 OpenVINO 实现

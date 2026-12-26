@@ -1132,14 +1132,14 @@ QPushButton:pressed {
            <x>0</x>
            <y>0</y>
            <width>573</width>
-           <height>2426</height>
+           <height>2466</height>
           </rect>
          </property>
          <widget class="QGroupBox" name="groupBox_ROI">
           <property name="geometry">
            <rect>
             <x>30</x>
-            <y>834</y>
+            <y>874</y>
             <width>471</width>
             <height>431</height>
            </rect>
@@ -1501,7 +1501,7 @@ QLabel:disabled {
           <property name="geometry">
            <rect>
             <x>30</x>
-            <y>1285</y>
+            <y>1325</y>
             <width>471</width>
             <height>508</height>
            </rect>
@@ -1934,7 +1934,7 @@ QPushButton:pressed {
           <property name="geometry">
            <rect>
             <x>30</x>
-            <y>1813</y>
+            <y>1853</y>
             <width>471</width>
             <height>346</height>
            </rect>
@@ -2190,7 +2190,7 @@ QPushButton:hover {
             <x>30</x>
             <y>20</y>
             <width>471</width>
-            <height>111</height>
+            <height>151</height>
            </rect>
           </property>
           <property name="title">
@@ -2278,6 +2278,34 @@ QLabel:disabled {
                </property>
               </widget>
              </item>
+             <item row="1" column="0">
+              <widget class="QLabel" name="label_modelSwitch">
+               <property name="font">
+                <font>
+                 <family>Arial</family>
+                 <pointsize>14</pointsize>
+                </font>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+               </property>
+               <property name="text">
+                <string>模型切换:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="1" colspan="2">
+              <widget class="QComboBox" name="cb_modelSwitch">
+               <property name="font">
+                <font>
+                 <family>Arial</family>
+                 <pointsize>14</pointsize>
+                </font>
+               </property>
+              </widget>
+             </item>
             </layout>
            </item>
           </layout>
@@ -2286,7 +2314,7 @@ QLabel:disabled {
           <property name="geometry">
            <rect>
             <x>30</x>
-            <y>151</y>
+            <y>191</y>
             <width>471</width>
             <height>151</height>
            </rect>
@@ -2400,7 +2428,7 @@ QLabel:disabled {
           <property name="geometry">
            <rect>
             <x>30</x>
-            <y>2179</y>
+            <y>2219</y>
             <width>471</width>
             <height>227</height>
            </rect>
@@ -2517,7 +2545,7 @@ QLabel:disabled {
           <property name="geometry">
            <rect>
             <x>30</x>
-            <y>322</y>
+            <y>362</y>
             <width>471</width>
             <height>221</height>
            </rect>
@@ -2639,7 +2667,7 @@ QLabel:disabled {
           <property name="geometry">
            <rect>
             <x>30</x>
-            <y>563</y>
+            <y>603</y>
             <width>471</width>
             <height>251</height>
            </rect>

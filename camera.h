@@ -144,7 +144,7 @@ private:
     WORD wPort = 8000;
     LONG lUserID;
     // MV_CC (工业相机)
-    CameraMode m_cameraMode = CAMERA_MODE_HCNET;
+    CameraMode m_cameraMode;
     void *m_mvccHandle = NULL;
     bool m_scaleImage = false; // 是否缩放显示图像
     int m_scaleWidth = 640; // 缩放目标宽度
