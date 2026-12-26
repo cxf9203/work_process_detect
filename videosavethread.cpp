@@ -65,6 +65,9 @@ void VideoSaveThread::doStartRecording(const cv::Mat &originalFrame, const cv::M
     QString resultPath = currentTempDir + "result.avi";
     resultVideoWriter.open(resultPath.toStdString(), cv::VideoWriter::fourcc('M', 'J', 'P', 'G'), 15, resultFrame.size());
 
+    // 固定本次录制的帧尺寸，写入前按此尺寸统一，避免中途缩放导致尺寸不一致
+    m_frameSize = originalFrame.size();
+
     if (originalVideoWriter.isOpened() && resultVideoWriter.isOpened())
     {
         isRecording = true;
@@ -88,8 +91,17 @@ void VideoSaveThread::doWriteFrame(const cv::Mat &originalFrame, const cv::Mat &
     if (!isRecording)
         return;
 
-    originalVideoWriter.write(originalFrame);
-    resultVideoWriter.write(resultFrame);
+    // 确保帧尺寸与录制时固定尺寸一致，避免中途缩放导致尺寸不一致
+    auto fit = [this](const cv::Mat &f)
+    {
+        if (f.size() == m_frameSize)
+            return f;
+        cv::Mat out;
+        cv::resize(f, out, m_frameSize);
+        return out;
+    };
+    originalVideoWriter.write(fit(originalFrame));
+    resultVideoWriter.write(fit(resultFrame));
 }
 
 void VideoSaveThread::doStopRecording(bool save)

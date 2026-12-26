@@ -36,6 +36,8 @@ public slots:
     void initModelSettingControls(); // 初始化模型设置分组
     void applyNumberSettings(); // 应用齿轮/螺丝标准数设置
     void initNumberSettings(); // 初始化齿轮/螺丝标准数设置
+    void initScaleImageSettings(); // 初始化图像缩放设置分组
+    void initTimestampSettings(); // 初始化时间戳显示设置分组
     void modifyROIParameter(QString parameterName, QVariant newValue); // 修改 ROI 参数
     QString colorButtonStyle(const QColor &color); // 生成色块按钮样式（禁用态显示暗化原色）
     void initROIControls(); // 初始化 ROI 分组
@@ -112,6 +114,7 @@ private:
     long long int today_good_number;
     long long int today_number;
     double today_good_rates;
+    QString currentTimestampColor;
     QString currentRoiColor;
     QVector<QPair<QString, QCheckBox *>> actionItems;
     QToolButton *pinBtn = nullptr;

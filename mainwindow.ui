@@ -1132,14 +1132,14 @@ QPushButton:pressed {
            <x>0</x>
            <y>0</y>
            <width>573</width>
-           <height>1914</height>
+           <height>2426</height>
           </rect>
          </property>
          <widget class="QGroupBox" name="groupBox_ROI">
           <property name="geometry">
            <rect>
             <x>30</x>
-            <y>322</y>
+            <y>834</y>
             <width>471</width>
             <height>431</height>
            </rect>
@@ -1501,7 +1501,7 @@ QLabel:disabled {
           <property name="geometry">
            <rect>
             <x>30</x>
-            <y>773</y>
+            <y>1285</y>
             <width>471</width>
             <height>508</height>
            </rect>
@@ -1934,7 +1934,7 @@ QPushButton:pressed {
           <property name="geometry">
            <rect>
             <x>30</x>
-            <y>1301</y>
+            <y>1813</y>
             <width>471</width>
             <height>346</height>
            </rect>
@@ -2400,7 +2400,7 @@ QLabel:disabled {
           <property name="geometry">
            <rect>
             <x>30</x>
-            <y>1667</y>
+            <y>2179</y>
             <width>471</width>
             <height>227</height>
            </rect>
@@ -2506,6 +2506,299 @@ QLabel:disabled {
                </property>
                <property name="displayFormat">
                 <string>HH:mm</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QGroupBox" name="groupBox_scaleImage">
+          <property name="geometry">
+           <rect>
+            <x>30</x>
+            <y>322</y>
+            <width>471</width>
+            <height>221</height>
+           </rect>
+          </property>
+          <property name="title">
+           <string>图像缩放</string>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_scaleImage">
+           <item>
+            <widget class="QCheckBox" name="cb_lockScaleImage">
+             <property name="font">
+              <font>
+               <family>Arial</family>
+               <pointsize>12</pointsize>
+               <weight>75</weight>
+               <bold>true</bold>
+              </font>
+             </property>
+             <property name="text">
+              <string>锁定所有参数</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QCheckBox" name="cb_enableScale">
+             <property name="font">
+              <font>
+               <family>Arial</family>
+               <pointsize>14</pointsize>
+              </font>
+             </property>
+             <property name="text">
+              <string>启用图像缩放</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QGridLayout" name="gridLayout_scaleImage">
+             <item row="0" column="0">
+              <widget class="QLabel" name="label_scale_w">
+               <property name="font">
+                <font>
+                 <family>Arial</family>
+                 <pointsize>14</pointsize>
+                </font>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+               </property>
+               <property name="text">
+                <string>目标宽度:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <widget class="QSpinBox" name="spinBox_scale_w">
+               <property name="font">
+                <font>
+                 <family>Arial</family>
+                 <pointsize>14</pointsize>
+                </font>
+               </property>
+               <property name="maximum">
+                <number>2147483647</number>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="0">
+              <widget class="QLabel" name="label_scale_h">
+               <property name="font">
+                <font>
+                 <family>Arial</family>
+                 <pointsize>14</pointsize>
+                </font>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+               </property>
+               <property name="text">
+                <string>目标高度:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="1">
+              <widget class="QSpinBox" name="spinBox_scale_h">
+               <property name="font">
+                <font>
+                 <family>Arial</family>
+                 <pointsize>14</pointsize>
+                </font>
+               </property>
+               <property name="maximum">
+                <number>2147483647</number>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="0">
+              <widget class="QCheckBox" name="cb_keepAspect">
+               <property name="font">
+                <font>
+                 <family>Arial</family>
+                 <pointsize>14</pointsize>
+                </font>
+               </property>
+               <property name="text">
+                <string>等比例缩放</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QGroupBox" name="groupBox_timestamp">
+          <property name="geometry">
+           <rect>
+            <x>30</x>
+            <y>563</y>
+            <width>471</width>
+            <height>251</height>
+           </rect>
+          </property>
+          <property name="title">
+           <string>时间戳显示</string>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_timestamp">
+           <item>
+            <widget class="QCheckBox" name="cb_lockTimestamp">
+             <property name="font">
+              <font>
+               <family>Arial</family>
+               <pointsize>12</pointsize>
+               <weight>75</weight>
+               <bold>true</bold>
+              </font>
+             </property>
+             <property name="text">
+              <string>锁定所有参数</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QCheckBox" name="cb_enableTimestamp">
+             <property name="font">
+              <font>
+               <family>Arial</family>
+               <pointsize>14</pointsize>
+              </font>
+             </property>
+             <property name="text">
+              <string>启用时间戳显示</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QGridLayout" name="gridLayout_timestamp">
+             <item row="0" column="0">
+              <widget class="QLabel" name="label_timestampFontSize">
+               <property name="font">
+                <font>
+                 <family>Arial</family>
+                 <pointsize>14</pointsize>
+                </font>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+               </property>
+               <property name="text">
+                <string>字号:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <widget class="QSpinBox" name="spinBox_timestampFontSize">
+               <property name="font">
+                <font>
+                 <family>Arial</family>
+                 <pointsize>14</pointsize>
+                </font>
+               </property>
+               <property name="maximum">
+                <number>2147483647</number>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="0">
+              <widget class="QLabel" name="label_timestampColor">
+               <property name="font">
+                <font>
+                 <family>Arial</family>
+                 <pointsize>14</pointsize>
+                </font>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+               </property>
+               <property name="text">
+                <string>颜色:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="1">
+              <widget class="QPushButton" name="btn_timestampColor">
+               <property name="maximumSize">
+                <size>
+                 <width>60</width>
+                 <height>22</height>
+                </size>
+               </property>
+               <property name="text">
+                <string/>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="0">
+              <widget class="QLabel" name="label_timestampX">
+               <property name="font">
+                <font>
+                 <family>Arial</family>
+                 <pointsize>14</pointsize>
+                </font>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+               </property>
+               <property name="text">
+                <string>位置X:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="1">
+              <widget class="QSpinBox" name="spinBox_timestampX">
+               <property name="font">
+                <font>
+                 <family>Arial</family>
+                 <pointsize>14</pointsize>
+                </font>
+               </property>
+               <property name="maximum">
+                <number>2147483647</number>
+               </property>
+              </widget>
+             </item>
+             <item row="3" column="0">
+              <widget class="QLabel" name="label_timestampY">
+               <property name="font">
+                <font>
+                 <family>Arial</family>
+                 <pointsize>14</pointsize>
+                </font>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+               </property>
+               <property name="text">
+                <string>位置Y:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="3" column="1">
+              <widget class="QSpinBox" name="spinBox_timestampY">
+               <property name="font">
+                <font>
+                 <family>Arial</family>
+                 <pointsize>14</pointsize>
+                </font>
+               </property>
+               <property name="maximum">
+                <number>2147483647</number>
                </property>
               </widget>
              </item>

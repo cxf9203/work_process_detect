@@ -61,6 +61,16 @@ public:
     void resetDetectionState(); // 复位检测状态
     void setProbabilityThreshold(float threshold);
     void setNumberConfig(int chilunNum, int luosiNum, bool chilunLock, bool luosiLock);
+    // 图像缩放控制
+    void setScaleImage(bool enable);
+    void setScaleWidth(int w);
+    void setScaleHeight(int h);
+    void setScaleKeepAspect(bool keep);
+    // 时间戳显示控制
+    void setShowTimestamp(bool enable);
+    void setTimestampFontSize(int size);
+    void setTimestampColor(const QString &color);
+    void setTimestampPos(int x, int y);
     // ROI 检测控制
     void enableROIDetection(bool enable); // 启用或禁用ROI检测
     void setRoiX(int x);
@@ -136,6 +146,15 @@ private:
     // MV_CC (工业相机)
     CameraMode m_cameraMode = CAMERA_MODE_HCNET;
     void *m_mvccHandle = NULL;
+    bool m_scaleImage = false; // 是否缩放显示图像
+    int m_scaleWidth = 640; // 缩放目标宽度
+    int m_scaleHeight = 640; // 缩放目标高度
+    bool m_scaleKeepAspect = false; // 缩放是否保持等比例
+    bool m_showTimestamp = false; // 是否在图像上叠加时间戳
+    int m_timestampFontSize = 32; // 时间戳字号
+    QString m_timestampColor = "#ffffff"; // 时间戳颜色
+    int m_timestampX = 10; // 时间戳X坐标
+    int m_timestampY = 90; // 时间戳Y坐标
     // 系统状态
     enum ProcessState { WAIT_P1, WAIT_P2, WAIT_P3, COMPLETE, ALARM };
     ProcessState currentState = WAIT_P1;

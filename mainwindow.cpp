@@ -27,6 +27,8 @@ MainWindow::MainWindow(QWidget *parent)
 
     initModelSettingControls();
     initNumberSettings();
+    initScaleImageSettings();
+    initTimestampSettings();
     initROIControls();
     initLuosiROIControls();
     initActionControls();
@@ -55,7 +57,12 @@ MainWindow::MainWindow(QWidget *parent)
 
 MainWindow::~MainWindow()
 {
-    cam->closeDevice();
+    if (THREAD1_cam1->isRunning())
+    {
+        cam->stop_camera();
+        THREAD1_cam1->quit();
+        THREAD1_cam1->wait();
+    }
     delete ui;
 }
 
@@ -238,6 +245,134 @@ void MainWindow::initNumberSettings()
     connect(ui->spinBox_luosiNum, QOverload<int>::of(&QSpinBox::valueChanged), this, &MainWindow::applyNumberSettings);
     connect(ui->cb_chilunLock, &QCheckBox::toggled, this, &MainWindow::applyNumberSettings);
     connect(ui->cb_luosiLock, &QCheckBox::toggled, this, &MainWindow::applyNumberSettings);
+}
+
+void MainWindow::initScaleImageSettings()
+{
+    QSettings settings(iniFilePath, QSettings::IniFormat);
+    bool lockScaleImage = settings.value("lockScaleImage").toBool();
+    bool scaleImage = settings.value("scaleImage").toBool();
+    int scaleWidth = settings.value("scaleWidth").toInt();
+    int scaleHeight = settings.value("scaleHeight").toInt();
+    bool scaleKeepAspect = settings.value("scaleKeepAspect").toBool();
+
+    ui->cb_lockScaleImage->setChecked(lockScaleImage);
+    ui->cb_enableScale->setChecked(scaleImage);
+    ui->spinBox_scale_w->setValue(scaleWidth);
+    ui->spinBox_scale_h->setValue(scaleHeight);
+    ui->cb_keepAspect->setChecked(scaleKeepAspect);
+    cam->setScaleImage(scaleImage);
+    cam->setScaleWidth(scaleWidth);
+    cam->setScaleHeight(scaleHeight);
+    cam->setScaleKeepAspect(scaleKeepAspect);
+    setGroupLocked(ui->groupBox_scaleImage, ui->cb_lockScaleImage, lockScaleImage);
+
+    // 锁定图像缩放设置
+    connect(ui->cb_lockScaleImage, &QCheckBox::toggled, [this](bool checked)
+            {
+        QSettings settings(iniFilePath, QSettings::IniFormat);
+        settings.setValue("lockScaleImage", checked);
+        setGroupLocked(ui->groupBox_scaleImage, ui->cb_lockScaleImage, checked); });
+
+    // 启用图像缩放
+    connect(ui->cb_enableScale, &QCheckBox::toggled, [this](bool value)
+            {
+        QSettings settings(iniFilePath, QSettings::IniFormat);
+        settings.setValue("scaleImage", value);
+        cam->setScaleImage(value); });
+
+    // 目标宽度
+    connect(ui->spinBox_scale_w, QOverload<int>::of(&QSpinBox::valueChanged), [this](int v)
+            {
+        QSettings settings(iniFilePath, QSettings::IniFormat);
+        settings.setValue("scaleWidth", v);
+        cam->setScaleWidth(v); });
+
+    // 目标高度
+    connect(ui->spinBox_scale_h, QOverload<int>::of(&QSpinBox::valueChanged), [this](int v)
+            {
+        QSettings settings(iniFilePath, QSettings::IniFormat);
+        settings.setValue("scaleHeight", v);
+        cam->setScaleHeight(v); });
+
+    // 等比例缩放
+    connect(ui->cb_keepAspect, &QCheckBox::toggled, [this](bool value)
+            {
+        QSettings settings(iniFilePath, QSettings::IniFormat);
+        settings.setValue("scaleKeepAspect", value);
+        cam->setScaleKeepAspect(value); });
+}
+
+void MainWindow::initTimestampSettings()
+{
+    QSettings settings(iniFilePath, QSettings::IniFormat);
+    bool lockTimestamp = settings.value("lockTimestamp").toBool();
+    bool showTimestamp = settings.value("showTimestamp").toBool();
+    int timestampFontSize = settings.value("timestampFontSize").toInt();
+    QString timestampColor = settings.value("timestampColor").toString();
+    int timestampX = settings.value("timestampX").toInt();
+    int timestampY = settings.value("timestampY").toInt();
+    currentTimestampColor = timestampColor;
+
+    ui->cb_lockTimestamp->setChecked(lockTimestamp);
+    ui->cb_enableTimestamp->setChecked(showTimestamp);
+    ui->spinBox_timestampFontSize->setValue(timestampFontSize);
+    ui->btn_timestampColor->setStyleSheet(colorButtonStyle(QColor(timestampColor)));
+    ui->spinBox_timestampX->setValue(timestampX);
+    ui->spinBox_timestampY->setValue(timestampY);
+    cam->setShowTimestamp(showTimestamp);
+    cam->setTimestampFontSize(timestampFontSize);
+    cam->setTimestampColor(timestampColor);
+    cam->setTimestampPos(timestampX, timestampY);
+    setGroupLocked(ui->groupBox_timestamp, ui->cb_lockTimestamp, lockTimestamp);
+
+    // 锁定时间戳设置
+    connect(ui->cb_lockTimestamp, &QCheckBox::toggled, [this](bool checked)
+            {
+        QSettings settings(iniFilePath, QSettings::IniFormat);
+        settings.setValue("lockTimestamp", checked);
+        setGroupLocked(ui->groupBox_timestamp, ui->cb_lockTimestamp, checked); });
+
+    // 启用时间戳显示
+    connect(ui->cb_enableTimestamp, &QCheckBox::toggled, [this](bool value)
+            {
+        QSettings settings(iniFilePath, QSettings::IniFormat);
+        settings.setValue("showTimestamp", value);
+        cam->setShowTimestamp(value); });
+
+    // 字号
+    connect(ui->spinBox_timestampFontSize, QOverload<int>::of(&QSpinBox::valueChanged), [this](int v)
+            {
+        QSettings settings(iniFilePath, QSettings::IniFormat);
+        settings.setValue("timestampFontSize", v);
+        cam->setTimestampFontSize(v); });
+
+    // 颜色
+    connect(ui->btn_timestampColor, &QPushButton::clicked, [this]()
+            {
+        QColor color = QColorDialog::getColor(QColor(currentTimestampColor), this, QStringLiteral("选择时间戳颜色"));
+        if (!color.isValid())
+            return;
+        QString colorName = color.name();
+        QSettings settings(iniFilePath, QSettings::IniFormat);
+        settings.setValue("timestampColor", colorName);
+        currentTimestampColor = colorName;
+        ui->btn_timestampColor->setStyleSheet(colorButtonStyle(color));
+        cam->setTimestampColor(colorName); });
+
+    // 位置X
+    connect(ui->spinBox_timestampX, QOverload<int>::of(&QSpinBox::valueChanged), [this](int v)
+            {
+        QSettings settings(iniFilePath, QSettings::IniFormat);
+        settings.setValue("timestampX", v);
+        cam->setTimestampPos(v, ui->spinBox_timestampY->value()); });
+
+    // 位置Y
+    connect(ui->spinBox_timestampY, QOverload<int>::of(&QSpinBox::valueChanged), [this](int v)
+            {
+        QSettings settings(iniFilePath, QSettings::IniFormat);
+        settings.setValue("timestampY", v);
+        cam->setTimestampPos(ui->spinBox_timestampX->value(), v); });
 }
 
 void MainWindow::modifyROIParameter(QString parameterName, QVariant newValue)

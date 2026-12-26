@@ -36,6 +36,7 @@ private:
     bool forceSaveVideo = false; // 是否强制保存视频
     cv::VideoWriter originalVideoWriter;
     cv::VideoWriter resultVideoWriter;
+    cv::Size m_frameSize; // 录制开始时固定的帧尺寸，写入前按此尺寸兜底统一
     bool isRecording = false;
     QString currentVideoTimestamp;
     QString currentTempDir;

@@ -8,6 +8,7 @@
 #include <QSettings>
 #include <QDateTime>
 #include <QFile>
+#include <QPainter>
 
 std::queue<cv::Mat> Camera::gImage;
 bool Camera::m_mvccDeviceLost = false;
@@ -409,6 +410,49 @@ void Camera::run()
             // 处理检测到的工序
             try
             {
+                // 缩放原图
+                if (m_scaleImage && !BGR_image.empty() && m_scaleWidth > 0 && m_scaleHeight > 0)
+                {
+                    cv::Mat scaled;
+                    if (m_scaleKeepAspect)
+                    {
+                        // 等比例缩放：取宽高缩放比较小的，保证不超出目标尺寸
+                        double scaleW = (double)m_scaleWidth / BGR_image.cols;
+                        double scaleH = (double)m_scaleHeight / BGR_image.rows;
+                        double scale = scaleW < scaleH ? scaleW : scaleH;
+                        int newW = cvRound(BGR_image.cols * scale);
+                        int newH = cvRound(BGR_image.rows * scale);
+                        cv::resize(BGR_image, scaled, cv::Size(newW, newH), 0, 0, cv::INTER_AREA);
+                    }
+                    else
+                    {
+                        // 非等比例：直接拉伸到目标尺寸
+                        cv::resize(BGR_image, scaled, cv::Size(m_scaleWidth, m_scaleHeight), 0, 0, cv::INTER_AREA);
+                    }
+                    BGR_image = scaled;
+                }
+                // 叠加时间戳
+                if (m_showTimestamp)
+                {
+                    QDateTime now = QDateTime::currentDateTime();
+                    static const QString weekdays[] = {QStringLiteral("日"), QStringLiteral("一"), QStringLiteral("二"), QStringLiteral("三"), QStringLiteral("四"), QStringLiteral("五"), QStringLiteral("六")};
+                    QString ts = QStringLiteral("%1年%2月%3日 星期%4 %5")
+                                     .arg(now.date().year())
+                                     .arg(now.date().month(), 2, 10, QChar('0'))
+                                     .arg(now.date().day(), 2, 10, QChar('0'))
+                                     .arg(weekdays[now.date().dayOfWeek() % 7])
+                                     .arg(now.time().toString("hh:mm:ss"));
+                    QImage qimg = cvMat2QImage(BGR_image);
+                    {
+                        QPainter painter(&qimg);
+                        QFont font("Microsoft YaHei", m_timestampFontSize);
+                        painter.setPen(QColor(m_timestampColor));
+                        painter.setFont(font);
+                        painter.drawText(m_timestampX, m_timestampY, ts);
+                    }
+                    cv::Mat tmp(qimg.height(), qimg.width(), CV_8UC3, const_cast<uchar *>(qimg.bits()), qimg.bytesPerLine());
+                    cv::cvtColor(tmp, BGR_image, cv::COLOR_RGB2BGR);
+                }
                 // 创建原图的副本进行处理，避免后续处理修改原图数据
                 cv::Mat original_image = BGR_image.clone();
                 // Run inference 推理
@@ -553,7 +597,6 @@ void Camera::run()
             // cv::imshow("Camera", BGR_image);
             // cv::waitKey(1);
             QImage IMG = cvMat2QImage(BGR_image);
-            // IMG = IMG.scaled(640, 640, Qt::KeepAspectRatio); // 调整图像大小
             emit sendQImgToAutoMain(IMG);
         }
 
@@ -893,6 +936,47 @@ void Camera::setNumberConfig(int chilunNum, int luosiNum, bool chilunLock, bool 
     LUOSI_NUM = luosiNum;
     chilunLockMode = chilunLock;
     luosiLockMode = luosiLock;
+}
+
+void Camera::setScaleImage(bool enable)
+{
+    m_scaleImage = enable;
+}
+
+void Camera::setScaleWidth(int w)
+{
+    m_scaleWidth = w;
+}
+
+void Camera::setScaleHeight(int h)
+{
+    m_scaleHeight = h;
+}
+
+void Camera::setScaleKeepAspect(bool keep)
+{
+    m_scaleKeepAspect = keep;
+}
+
+void Camera::setShowTimestamp(bool enable)
+{
+    m_showTimestamp = enable;
+}
+
+void Camera::setTimestampFontSize(int size)
+{
+    m_timestampFontSize = size;
+}
+
+void Camera::setTimestampColor(const QString &color)
+{
+    m_timestampColor = color;
+}
+
+void Camera::setTimestampPos(int x, int y)
+{
+    m_timestampX = x;
+    m_timestampY = y;
 }
 
 void Camera::enableROIDetection(bool enable)
