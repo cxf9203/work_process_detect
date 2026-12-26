@@ -93,6 +93,16 @@ void MainWindow::resizeEvent(QResizeEvent *event)
         pinBtn->move(width() - pinBtn->width() - 6, 4);
 }
 
+void MainWindow::modifyIniParameter(QString group, QString parameterName, QVariant newValue)
+{
+    QSettings settings(iniFilePath, QSettings::IniFormat);
+    if (!group.isEmpty())
+        settings.beginGroup(group);
+    settings.setValue(parameterName, newValue);
+    if (!group.isEmpty())
+        settings.endGroup();
+}
+
 void MainWindow::applyTopMost(bool checked)
 {
     if (!pinBtn)
@@ -141,9 +151,7 @@ void MainWindow::initTopMostButton()
     connect(pinBtn, &QToolButton::toggled, this, [this](bool checked)
             {
         applyTopMost(checked);
-
-        QSettings settings(iniFilePath, QSettings::IniFormat);
-        settings.setValue("topMost", checked); });
+        modifyIniParameter("", "topMost", checked); });
 }
 
 void MainWindow::setGroupLocked(QGroupBox *group, QCheckBox *lockBox, bool locked)
@@ -174,41 +182,17 @@ void MainWindow::initModelSettingControls()
     // 锁定模型设置
     connect(ui->cb_lockModelSetting, &QCheckBox::toggled, [this](bool checked)
             {
-        QSettings settings(iniFilePath, QSettings::IniFormat);
-        settings.beginGroup("Model");
-        settings.setValue("lockModelSetting", checked);
-        settings.endGroup();
-
+        modifyIniParameter("Model", "lockModelSetting", checked);
         setGroupLocked(ui->groupBox_modelSetting, ui->cb_lockModelSetting, checked); });
 
     // 概率阈值滑块
     connect(ui->slider_prob_threshold, &QSlider::valueChanged, [this](int value)
             {
-        QSettings settings(iniFilePath, QSettings::IniFormat);
-        settings.beginGroup("Model");
-        settings.setValue("probabilityThreshold", value);
-        settings.endGroup();
+        modifyIniParameter("Model", "probabilityThreshold", value);
 
         float t = value / 100.0f;
         ui->label_prob_threshold_display->setText(QString("%1").arg(t, 0, 'f', 2));
         cam->setProbabilityThreshold(t); });
-}
-
-void MainWindow::applyNumberSettings()
-{
-    int chilunNum = ui->spinBox_chilunNum->value();
-    int luosiNum = ui->spinBox_luosiNum->value();
-    bool chilunLock = ui->cb_chilunLock->isChecked();
-    bool luosiLock = ui->cb_luosiLock->isChecked();
-    QSettings settings(iniFilePath, QSettings::IniFormat);
-    settings.beginGroup("NumberSettings");
-    settings.setValue("chilunNum", chilunNum);
-    settings.setValue("luosiNum", luosiNum);
-    settings.setValue("chilunLock", chilunLock);
-    settings.setValue("luosiLock", luosiLock);
-    settings.endGroup();
-
-    cam->setNumberConfig(chilunNum, luosiNum, chilunLock, luosiLock);
 }
 
 void MainWindow::initNumberSettings()
@@ -233,18 +217,32 @@ void MainWindow::initNumberSettings()
     // 锁定数量设置
     connect(ui->cb_lockNumberSettings, &QCheckBox::toggled, [this](bool checked)
             {
-        QSettings settings(iniFilePath, QSettings::IniFormat);
-        settings.beginGroup("NumberSettings");
-        settings.setValue("lockNumberSettings", checked);
-        settings.endGroup();
-
+        modifyIniParameter("NumberSettings", "lockNumberSettings", checked);
         setGroupLocked(ui->groupBox_numberSettings, ui->cb_lockNumberSettings, checked); });
 
-    // 数量参数变化时应用
-    connect(ui->spinBox_chilunNum, QOverload<int>::of(&QSpinBox::valueChanged), this, &MainWindow::applyNumberSettings);
-    connect(ui->spinBox_luosiNum, QOverload<int>::of(&QSpinBox::valueChanged), this, &MainWindow::applyNumberSettings);
-    connect(ui->cb_chilunLock, &QCheckBox::toggled, this, &MainWindow::applyNumberSettings);
-    connect(ui->cb_luosiLock, &QCheckBox::toggled, this, &MainWindow::applyNumberSettings);
+    // 齿轮标准数
+    connect(ui->spinBox_chilunNum, QOverload<int>::of(&QSpinBox::valueChanged), [this](int v)
+            {
+        modifyIniParameter("NumberSettings", "chilunNum", v);
+        cam->setNumberConfig(v, ui->spinBox_luosiNum->value(), ui->cb_chilunLock->isChecked(), ui->cb_luosiLock->isChecked()); });
+
+    // 螺丝标准数
+    connect(ui->spinBox_luosiNum, QOverload<int>::of(&QSpinBox::valueChanged), [this](int v)
+            {
+        modifyIniParameter("NumberSettings", "luosiNum", v);
+        cam->setNumberConfig(ui->spinBox_chilunNum->value(), v, ui->cb_chilunLock->isChecked(), ui->cb_luosiLock->isChecked()); });
+
+    // 齿轮锁定
+    connect(ui->cb_chilunLock, &QCheckBox::toggled, [this](bool checked)
+            {
+        modifyIniParameter("NumberSettings", "chilunLock", checked);
+        cam->setNumberConfig(ui->spinBox_chilunNum->value(), ui->spinBox_luosiNum->value(), checked, ui->cb_luosiLock->isChecked()); });
+
+    // 螺丝锁定
+    connect(ui->cb_luosiLock, &QCheckBox::toggled, [this](bool checked)
+            {
+        modifyIniParameter("NumberSettings", "luosiLock", checked);
+        cam->setNumberConfig(ui->spinBox_chilunNum->value(), ui->spinBox_luosiNum->value(), ui->cb_chilunLock->isChecked(), checked); });
 }
 
 void MainWindow::initScaleImageSettings()
@@ -270,36 +268,31 @@ void MainWindow::initScaleImageSettings()
     // 锁定图像缩放设置
     connect(ui->cb_lockScaleImage, &QCheckBox::toggled, [this](bool checked)
             {
-        QSettings settings(iniFilePath, QSettings::IniFormat);
-        settings.setValue("lockScaleImage", checked);
+        modifyIniParameter("", "lockScaleImage", checked);
         setGroupLocked(ui->groupBox_scaleImage, ui->cb_lockScaleImage, checked); });
 
     // 启用图像缩放
     connect(ui->cb_enableScale, &QCheckBox::toggled, [this](bool value)
             {
-        QSettings settings(iniFilePath, QSettings::IniFormat);
-        settings.setValue("scaleImage", value);
+        modifyIniParameter("", "scaleImage", value);
         cam->setScaleImage(value); });
 
     // 目标宽度
     connect(ui->spinBox_scale_w, QOverload<int>::of(&QSpinBox::valueChanged), [this](int v)
             {
-        QSettings settings(iniFilePath, QSettings::IniFormat);
-        settings.setValue("scaleWidth", v);
+        modifyIniParameter("", "scaleWidth", v);
         cam->setScaleWidth(v); });
 
     // 目标高度
     connect(ui->spinBox_scale_h, QOverload<int>::of(&QSpinBox::valueChanged), [this](int v)
             {
-        QSettings settings(iniFilePath, QSettings::IniFormat);
-        settings.setValue("scaleHeight", v);
+        modifyIniParameter("", "scaleHeight", v);
         cam->setScaleHeight(v); });
 
     // 等比例缩放
     connect(ui->cb_keepAspect, &QCheckBox::toggled, [this](bool value)
             {
-        QSettings settings(iniFilePath, QSettings::IniFormat);
-        settings.setValue("scaleKeepAspect", value);
+        modifyIniParameter("", "scaleKeepAspect", value);
         cam->setScaleKeepAspect(value); });
 }
 
@@ -329,22 +322,19 @@ void MainWindow::initTimestampSettings()
     // 锁定时间戳设置
     connect(ui->cb_lockTimestamp, &QCheckBox::toggled, [this](bool checked)
             {
-        QSettings settings(iniFilePath, QSettings::IniFormat);
-        settings.setValue("lockTimestamp", checked);
+        modifyIniParameter("", "lockTimestamp", checked);
         setGroupLocked(ui->groupBox_timestamp, ui->cb_lockTimestamp, checked); });
 
     // 启用时间戳显示
     connect(ui->cb_enableTimestamp, &QCheckBox::toggled, [this](bool value)
             {
-        QSettings settings(iniFilePath, QSettings::IniFormat);
-        settings.setValue("showTimestamp", value);
+        modifyIniParameter("", "showTimestamp", value);
         cam->setShowTimestamp(value); });
 
     // 字号
     connect(ui->spinBox_timestampFontSize, QOverload<int>::of(&QSpinBox::valueChanged), [this](int v)
             {
-        QSettings settings(iniFilePath, QSettings::IniFormat);
-        settings.setValue("timestampFontSize", v);
+        modifyIniParameter("", "timestampFontSize", v);
         cam->setTimestampFontSize(v); });
 
     // 颜色
@@ -354,8 +344,7 @@ void MainWindow::initTimestampSettings()
         if (!color.isValid())
             return;
         QString colorName = color.name();
-        QSettings settings(iniFilePath, QSettings::IniFormat);
-        settings.setValue("timestampColor", colorName);
+        modifyIniParameter("", "timestampColor", colorName);
         currentTimestampColor = colorName;
         ui->btn_timestampColor->setStyleSheet(colorButtonStyle(color));
         cam->setTimestampColor(colorName); });
@@ -363,24 +352,14 @@ void MainWindow::initTimestampSettings()
     // 位置X
     connect(ui->spinBox_timestampX, QOverload<int>::of(&QSpinBox::valueChanged), [this](int v)
             {
-        QSettings settings(iniFilePath, QSettings::IniFormat);
-        settings.setValue("timestampX", v);
+        modifyIniParameter("", "timestampX", v);
         cam->setTimestampPos(v, ui->spinBox_timestampY->value()); });
 
     // 位置Y
     connect(ui->spinBox_timestampY, QOverload<int>::of(&QSpinBox::valueChanged), [this](int v)
             {
-        QSettings settings(iniFilePath, QSettings::IniFormat);
-        settings.setValue("timestampY", v);
+        modifyIniParameter("", "timestampY", v);
         cam->setTimestampPos(ui->spinBox_timestampX->value(), v); });
-}
-
-void MainWindow::modifyROIParameter(QString parameterName, QVariant newValue)
-{
-    QSettings settings(iniFilePath, QSettings::IniFormat);
-    settings.beginGroup("ROI");
-    settings.setValue(parameterName, newValue);
-    settings.endGroup();
 }
 
 QString MainWindow::colorButtonStyle(const QColor &color)
@@ -433,35 +412,31 @@ void MainWindow::initROIControls()
     // 锁定ROI设置
     connect(ui->cb_lockROI, &QCheckBox::toggled, [this](bool checked)
             {
-        QSettings settings(iniFilePath, QSettings::IniFormat);
-        settings.beginGroup("ROI");
-        settings.setValue("lockROI", checked);
-        settings.endGroup();
-
+        modifyIniParameter("ROI", "lockROI", checked);
         setGroupLocked(ui->groupBox_ROI, ui->cb_lockROI, checked); });
 
     // 启用ROI检测
     connect(ui->cb_enableROI, &QCheckBox::toggled, [this](bool value)
             {
-        modifyROIParameter("EnableROI", value);
+        modifyIniParameter("ROI", "EnableROI", value);
         cam->enableROIDetection(value); });
 
     // ROI坐标/尺寸变化
     connect(ui->spinBox_roi_x, QOverload<int>::of(&QSpinBox::valueChanged), [this](int v)
             {
-        modifyROIParameter("RoiX", v);
+        modifyIniParameter("ROI", "RoiX", v);
         cam->setRoiX(v); });
     connect(ui->spinBox_roi_y, QOverload<int>::of(&QSpinBox::valueChanged), [this](int v)
             {
-        modifyROIParameter("RoiY", v);
+        modifyIniParameter("ROI", "RoiY", v);
         cam->setRoiY(v); });
     connect(ui->spinBox_roi_w, QOverload<int>::of(&QSpinBox::valueChanged), [this](int v)
             {
-        modifyROIParameter("RoiW", v);
+        modifyIniParameter("ROI", "RoiW", v);
         cam->setRoiW(v); });
     connect(ui->spinBox_roi_h, QOverload<int>::of(&QSpinBox::valueChanged), [this](int v)
             {
-        modifyROIParameter("RoiH", v);
+        modifyIniParameter("ROI", "RoiH", v);
         cam->setRoiH(v); });
 
     // ROI颜色选择
@@ -471,7 +446,7 @@ void MainWindow::initROIControls()
         if (!color.isValid())
             return;
         QString colorName = color.name();
-        modifyROIParameter("RoiColor", colorName);
+        modifyIniParameter("ROI", "RoiColor", colorName);
         currentRoiColor = colorName;
         ui->btn_colorPicker->setStyleSheet(colorButtonStyle(QColor(colorName)));
         cam->setRoiColor(colorName); });
@@ -479,14 +454,14 @@ void MainWindow::initROIControls()
     // ROI透明度
     connect(ui->slider_opacity, &QSlider::valueChanged, [this](int value)
             {
-        modifyROIParameter("RoiOpacity", value);
+        modifyIniParameter("ROI", "RoiOpacity", value);
         ui->label_opacity_display->setText(QString("%1%").arg(value));
         cam->setRoiOpacity(value / 100.0f); });
 
     // ROI线宽
     connect(ui->slider_line_width, &QSlider::valueChanged, [this](int value)
             {
-        modifyROIParameter("RoiLineWidth", value);
+        modifyIniParameter("ROI", "RoiLineWidth", value);
         ui->label_line_width_display->setText(QString("%1").arg(value));
         cam->setRoiLineWidth(value); });
 }
@@ -666,11 +641,7 @@ void MainWindow::initLuosiROIControls()
     // 锁定螺丝ROI设置
     connect(ui->cb_lockLuosiROI, &QCheckBox::toggled, [this](bool checked)
             {
-        QSettings settings(iniFilePath, QSettings::IniFormat);
-        settings.beginGroup("LuosiROI");
-        settings.setValue("lockLuosiROI", checked);
-        settings.endGroup();
-
+        modifyIniParameter("LuosiROI", "lockLuosiROI", checked);
         setGroupLocked(ui->groupBox_luosiROI, ui->cb_lockLuosiROI, checked);
         if (!checked)
             updateLuosiROIEditState(); });
@@ -678,21 +649,13 @@ void MainWindow::initLuosiROIControls()
     // 启用螺丝ROI检测
     connect(ui->cb_enableLuosiROI, &QCheckBox::toggled, [this](bool checked)
             {
-        QSettings settings(iniFilePath, QSettings::IniFormat);
-        settings.beginGroup("LuosiROI");
-        settings.setValue("enabled", checked);
-        settings.endGroup();
-
+        modifyIniParameter("LuosiROI", "enabled", checked);
         cam->enableLuosiROI(checked); });
 
     // 使用达标数量
     connect(ui->cb_luosiROI_useReachedCount, &QCheckBox::toggled, [this](bool checked)
             {
-        QSettings settings(iniFilePath, QSettings::IniFormat);
-        settings.beginGroup("LuosiROI");
-        settings.setValue("useReachedCount", checked);
-        settings.endGroup();
-
+        modifyIniParameter("LuosiROI", "useReachedCount", checked);
         cam->setLuosiUseReachedCount(checked); });
 
     // 添加ROI
@@ -966,11 +929,7 @@ void MainWindow::initActionControls()
     // 锁定动作配置
     connect(ui->cb_lockActionControl, &QCheckBox::toggled, [this](bool checked)
             {
-        QSettings settings(iniFilePath, QSettings::IniFormat);
-        settings.beginGroup("Action");
-        settings.setValue("lockActionControl", checked);
-        settings.endGroup();
-
+        modifyIniParameter("Action", "lockActionControl", checked);
         setGroupLocked(ui->groupBox_actionControl, ui->cb_lockActionControl, checked);
         if (!checked)
         {
@@ -1074,14 +1033,6 @@ void MainWindow::updateSaveVideoControlsEnabled()
     ui->checkBox_forceSaveVideo->setEnabled(canEdit);
 }
 
-void MainWindow::modifySaveSettingsParameter(QString parameterName, QVariant newValue)
-{
-    QSettings settings(iniFilePath, QSettings::IniFormat);
-    settings.beginGroup("SaveSettings");
-    settings.setValue(parameterName, newValue);
-    settings.endGroup();
-}
-
 void MainWindow::initSaveSettings()
 {
     QSettings settings(iniFilePath, QSettings::IniFormat);
@@ -1111,39 +1062,39 @@ void MainWindow::initSaveSettings()
     // 锁定保存设置
     connect(ui->cb_lockSaveSettings, &QCheckBox::toggled, [this](bool checked)
             {
-        modifySaveSettingsParameter("lockSaveSettings", checked);
+        modifyIniParameter("SaveSettings", "lockSaveSettings", checked);
         setGroupLocked(ui->groupBox_saveSettings, ui->cb_lockSaveSettings, checked);
         updateSaveVideoControlsEnabled(); });
 
     // 录制视频开关
     connect(ui->checkBox_recordVideo, &QCheckBox::toggled, [this](bool value)
             {
-        modifySaveSettingsParameter("recordVideo", value);
+        modifyIniParameter("SaveSettings", "recordVideo", value);
         cam->setRecordVideo(value);
         updateSaveVideoControlsEnabled(); });
 
     // 保存异常视频
     connect(ui->checkBox_saveErrorVideo, &QCheckBox::toggled, [this](bool value)
             {
-        modifySaveSettingsParameter("saveErrorVideo", value);
+        modifyIniParameter("SaveSettings", "saveErrorVideo", value);
         cam->setSaveErrorVideo(value); });
 
     // 强制保存视频
     connect(ui->checkBox_forceSaveVideo, &QCheckBox::toggled, [this](bool value)
             {
-        modifySaveSettingsParameter("forceSaveVideo", value);
+        modifyIniParameter("SaveSettings", "forceSaveVideo", value);
         cam->setForceSaveVideo(value); });
 
     // 保存异常日志
     connect(ui->checkBox_saveErrorLog, &QCheckBox::toggled, [this](bool value)
             {
-        modifySaveSettingsParameter("saveErrorLog", value);
+        modifyIniParameter("SaveSettings", "saveErrorLog", value);
         cam->setSaveErrorLog(value); });
 
     // 当日起始时间
     connect(ui->timeEdit_dayStart, &QTimeEdit::timeChanged, [this](const QTime &time)
             {
-        modifySaveSettingsParameter("dayStart", time.toString("HH:mm"));
+        modifyIniParameter("SaveSettings", "dayStart", time.toString("HH:mm"));
         dayStartTime = time;
         loadStatsFromCsv(); });
 }

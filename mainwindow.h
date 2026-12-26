@@ -30,15 +30,14 @@ public:
     void resizeEvent(QResizeEvent *event);
 
 public slots:
+    void modifyIniParameter(QString group, QString parameterName, QVariant newValue); // 修改指定分组下的单键配置（空分组=根组）
     void applyTopMost(bool checked); // 应用窗口置顶状态
     void initTopMostButton(); // 初始化置顶按钮
     void setGroupLocked(QGroupBox *group, QCheckBox *lockBox, bool locked); // 设置分组锁定状态
     void initModelSettingControls(); // 初始化模型设置分组
-    void applyNumberSettings(); // 应用齿轮/螺丝标准数设置
     void initNumberSettings(); // 初始化齿轮/螺丝标准数设置
     void initScaleImageSettings(); // 初始化图像缩放设置分组
     void initTimestampSettings(); // 初始化时间戳显示设置分组
-    void modifyROIParameter(QString parameterName, QVariant newValue); // 修改 ROI 参数
     QString colorButtonStyle(const QColor &color); // 生成色块按钮样式（禁用态显示暗化原色）
     void initROIControls(); // 初始化 ROI 分组
     QString formatLuosiROIText(const LuosiROIConfig &cfg, int index); // 格式化螺丝ROI列表项文本
@@ -57,7 +56,6 @@ public slots:
     void updateActionConfig(); // 更新动作配置
     void initActionControls(); // 初始化动作控件
     void updateSaveVideoControlsEnabled(); // 依据锁定/录制状态更新保存视频类控件可用性
-    void modifySaveSettingsParameter(QString parameterName, QVariant newValue); // 修改保存设置参数
     void initSaveSettings(); // 初始化保存设置分组
     void ensureStatCsvExists(); // 确保统计 CSV 文件存在
     QString statisticalDate(); // 按当日起始时间计算当前统计日期
