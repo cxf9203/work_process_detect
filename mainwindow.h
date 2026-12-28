@@ -81,6 +81,7 @@ public slots:
     void onSliderMoved(int value);
     QString formatTime(qint64 ms);
     void showHistoryList();
+    void onCameraThreadFinished(); // 相机线程退出后按需自动重启
     void receive_connectstate(bool state);
     void getActionState(std::vector<bool> actionState);
     void receiveQStringtoMain(QString s);
@@ -104,6 +105,7 @@ private:
     bool initialCentered = false;
     QString iniFilePath = "D:\\jiance\\work_process.ini"; // 工序检测配置文件
     QString statFilePath = "D:\\jiance\\work_process_statistics.csv"; // 统计数据配置
+    bool m_autoRestartCamera = false; // 模型切换后自动重启相机线程
     QTime dayStartTime; // 当日起始时间：早于该时刻的数据计入前一天
     QString lastStatDate;
     long long int history_good_number;

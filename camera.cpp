@@ -173,7 +173,9 @@ void Camera::run()
 
     emit sendQStringtoMain("loading AI model...");
     QSettings settings(iniFilePath, QSettings::IniFormat);
+    settings.beginGroup("Model");
     QString modelPath = settings.value("modelPath").toString();
+    settings.endGroup();
     qDebug() << "modelPath: " << modelPath;
     YoloV8Config config;
     config.probabilityThreshold = probabilityThreshold;
@@ -204,7 +206,7 @@ void Camera::run()
     yoloV8->enableLuosiROI(useLuosiROI);
     yoloV8->setLuosiROIs(luosiROIs);
 
-    m_cameraMode = static_cast<CameraMode>(settings.value("cameraMode", static_cast<int>(CAMERA_MODE_HCNET)).toInt());
+    m_cameraMode = static_cast<CameraMode>(settings.value("cameraMode").toInt());
     QString videoPath = settings.value("videoPath").toString();
     QString cameraIp = settings.value("cameraIp").toString();
     int cameraPort = settings.value("cameraPort").toInt();
