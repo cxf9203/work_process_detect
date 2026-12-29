@@ -14,6 +14,7 @@
 #include <QFileInfo>
 #include <QHeaderView>
 #include <QMessageBox>
+#include <QFileDialog>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent),
@@ -27,6 +28,7 @@ MainWindow::MainWindow(QWidget *parent)
     THREAD1_cam1 = new QThread();
     cam = new Camera;
 
+    initCameraSettingControls();
     initModelSettingControls();
     initNumberSettings();
     initScaleImageSettings();
@@ -165,6 +167,385 @@ void MainWindow::setGroupLocked(QGroupBox *group, QCheckBox *lockBox, bool locke
         if (w != lockBox)
             w->setEnabled(!locked);
     }
+}
+
+QString MainWindow::formatCameraText(const CameraConfig &cfg)
+{
+    QString modeName;
+    switch (cfg.mode)
+    {
+    case CAMERA_MODE_LOCAL_VIDEO:
+        modeName = QStringLiteral("本地视频");
+        break;
+    case CAMERA_MODE_HCNET:
+        modeName = QStringLiteral("海康监控");
+        break;
+    case CAMERA_MODE_MVCC:
+        modeName = QStringLiteral("海康工业");
+        break;
+    default:
+        modeName = QStringLiteral("未知");
+        break;
+    }
+    return QStringLiteral("%1 [%2]").arg(cfg.name).arg(modeName);
+}
+
+void MainWindow::updateCameraItemText(int row)
+{
+    if (row < 0 || row >= cameraList.size())
+        return;
+    QListWidgetItem *item = ui->listWidget_camera->item(row);
+    if (!item)
+        return;
+    QString text = formatCameraText(cameraList[row]);
+    if (row == activeCameraIndex)
+        text = QStringLiteral("[当前] ") + text;
+    item->setText(text);
+}
+
+void MainWindow::saveCameraListToINI()
+{
+    QSettings settings(iniFilePath, QSettings::IniFormat);
+    settings.remove("Camera");
+    settings.beginGroup("Camera");
+    settings.setValue("lockCameraSetting", ui->cb_lockCameraSetting->isChecked());
+    settings.setValue("count", cameraList.size());
+    settings.setValue("active", activeCameraIndex);
+    for (int i = 0; i < cameraList.size(); ++i)
+    {
+        QString p = QString("%1_").arg(i);
+        const CameraConfig &cfg = cameraList[i];
+        settings.setValue(p + "name", cfg.name);
+        settings.setValue(p + "mode", cfg.mode);
+        settings.setValue(p + "videoPath", cfg.videoPath);
+        settings.setValue(p + "cameraIp", cfg.cameraIp);
+        settings.setValue(p + "cameraPort", cfg.cameraPort);
+        settings.setValue(p + "cameraUsername", cfg.cameraUsername);
+        settings.setValue(p + "cameraPassword", cfg.cameraPassword);
+        settings.setValue(p + "mvccSerialNumber", cfg.mvccSerialNumber);
+        settings.setValue(p + "mvccIp", cfg.mvccIp);
+    }
+    settings.endGroup();
+}
+
+void MainWindow::loadCameraListFromINI()
+{
+    QSettings settings(iniFilePath, QSettings::IniFormat);
+    cameraList.clear();
+
+    settings.beginGroup("Camera");
+    int count = settings.value("count").toInt();
+    activeCameraIndex = settings.value("active").toInt();
+    for (int i = 0; i < count; ++i)
+    {
+        QString p = QString("%1_").arg(i);
+        CameraConfig cfg;
+        cfg.name = settings.value(p + "name", cfg.name).toString();
+        cfg.mode = settings.value(p + "mode", cfg.mode).toInt();
+        cfg.videoPath = settings.value(p + "videoPath", cfg.videoPath).toString();
+        cfg.cameraIp = settings.value(p + "cameraIp", cfg.cameraIp).toString();
+        cfg.cameraPort = settings.value(p + "cameraPort", cfg.cameraPort).toInt();
+        cfg.cameraUsername = settings.value(p + "cameraUsername", cfg.cameraUsername).toString();
+        cfg.cameraPassword = settings.value(p + "cameraPassword", cfg.cameraPassword).toString();
+        cfg.mvccSerialNumber = settings.value(p + "mvccSerialNumber", cfg.mvccSerialNumber).toString();
+        cfg.mvccIp = settings.value(p + "mvccIp", cfg.mvccIp).toString();
+        cameraList.append(cfg);
+    }
+    settings.endGroup();
+
+    bool needSave = false;
+    if (cameraList.isEmpty())
+    {
+        CameraConfig cfg;
+        cfg.name = QStringLiteral("相机1");
+        cameraList.append(cfg);
+        needSave = true;
+    }
+    if (activeCameraIndex < 0 || activeCameraIndex >= cameraList.size())
+    {
+        activeCameraIndex = 0;
+        needSave = true;
+    }
+    if (needSave)
+        saveCameraListToINI();
+}
+
+void MainWindow::switchCameraEditPage()
+{
+    int mode = ui->cb_cameraMode->currentIndex();
+    ui->stackedWidget_camera->setCurrentIndex(mode);
+}
+
+void MainWindow::updateCameraEditState()
+{
+    int row = ui->listWidget_camera->currentRow();
+    bool sel = row >= 0 && row < cameraList.size();
+
+    QWidget *controls[] = {
+        ui->lineEdit_cameraName,
+        ui->cb_cameraMode,
+        ui->lineEdit_cameraVideoPath,
+        ui->btn_browseVideoPath,
+        ui->lineEdit_cameraIp,
+        ui->spinBox_cameraPort,
+        ui->lineEdit_cameraUsername,
+        ui->lineEdit_cameraPassword,
+        ui->lineEdit_mvccSerialNumber,
+        ui->lineEdit_mvccIp,
+        ui->btn_copyCamera,
+        ui->btn_removeCamera,
+        ui->btn_setActiveCamera,
+        ui->label_cameraName,
+        ui->label_cameraMode};
+    for (auto *w : controls)
+        w->setEnabled(sel);
+
+    if (!sel)
+    {
+        QWidget *fw = QApplication::focusWidget();
+        if (fw && ui->groupBox_cameraSetting->isAncestorOf(fw))
+            fw->clearFocus();
+        ui->stackedWidget_camera->setEnabled(false);
+        return;
+    }
+
+    const CameraConfig &cfg = cameraList[row];
+    for (auto *w : controls)
+        w->blockSignals(true);
+    ui->lineEdit_cameraName->setText(cfg.name);
+    ui->cb_cameraMode->setCurrentIndex(cfg.mode);
+    ui->lineEdit_cameraVideoPath->setText(cfg.videoPath);
+    ui->lineEdit_cameraIp->setText(cfg.cameraIp);
+    ui->spinBox_cameraPort->setValue(cfg.cameraPort);
+    ui->lineEdit_cameraUsername->setText(cfg.cameraUsername);
+    ui->lineEdit_cameraPassword->setText(cfg.cameraPassword);
+    ui->lineEdit_mvccSerialNumber->setText(cfg.mvccSerialNumber);
+    ui->lineEdit_mvccIp->setText(cfg.mvccIp);
+    for (auto *w : controls)
+        w->blockSignals(false);
+    ui->stackedWidget_camera->setEnabled(true);
+    switchCameraEditPage();
+}
+
+void MainWindow::rebuildCameraList(int row)
+{
+    ui->listWidget_camera->blockSignals(true);
+    ui->listWidget_camera->clear();
+    for (int i = 0; i < cameraList.size(); ++i)
+    {
+        QListWidgetItem *item = new QListWidgetItem();
+        ui->listWidget_camera->addItem(item);
+        updateCameraItemText(i);
+        if (i == activeCameraIndex)
+        {
+            QFont f = item->font();
+            f.setBold(true);
+            item->setFont(f);
+        }
+    }
+    if (row >= 0 && row < cameraList.size())
+        ui->listWidget_camera->setCurrentRow(row);
+    ui->listWidget_camera->blockSignals(false);
+    updateCameraEditState();
+}
+
+void MainWindow::initCameraSettingControls()
+{
+    loadCameraListFromINI();
+
+    QSettings settings(iniFilePath, QSettings::IniFormat);
+    settings.beginGroup("Camera");
+    bool lockCameraSetting = settings.value("lockCameraSetting").toBool();
+    settings.endGroup();
+    ui->cb_lockCameraSetting->setChecked(lockCameraSetting);
+
+    rebuildCameraList(activeCameraIndex);
+    setGroupLocked(ui->groupBox_cameraSetting, ui->cb_lockCameraSetting, lockCameraSetting);
+
+    // 锁定相机设置
+    connect(ui->cb_lockCameraSetting, &QCheckBox::toggled, [this](bool checked)
+            {
+        modifyIniParameter("Camera", "lockCameraSetting", checked);
+        setGroupLocked(ui->groupBox_cameraSetting, ui->cb_lockCameraSetting, checked); });
+
+    // 选中相机时刷新编辑区
+    connect(ui->listWidget_camera, &QListWidget::currentRowChanged, this, &MainWindow::updateCameraEditState);
+
+    // 添加相机
+    connect(ui->btn_addCamera, &QPushButton::clicked, [this]()
+            {
+        CameraConfig cfg;
+        cfg.name = QStringLiteral("相机%1").arg(cameraList.size() + 1);
+        cameraList.append(cfg);
+        rebuildCameraList(cameraList.size() - 1);
+        saveCameraListToINI(); });
+
+    // 复制相机
+    connect(ui->btn_copyCamera, &QPushButton::clicked, [this]()
+            {
+        int row = ui->listWidget_camera->currentRow();
+        if (row < 0)
+            return;
+        CameraConfig cfg = cameraList[row];
+        cfg.name = QStringLiteral("相机%1").arg(cameraList.size() + 1);
+        cameraList.append(cfg);
+        rebuildCameraList(cameraList.size() - 1);
+        saveCameraListToINI(); });
+
+    // 删除相机
+    connect(ui->btn_removeCamera, &QPushButton::clicked, [this]()
+            {
+        int row = ui->listWidget_camera->currentRow();
+        if (row < 0)
+            return;
+        bool removedActive = (activeCameraIndex == row);
+        cameraList.removeAt(row);
+        if (removedActive)
+            activeCameraIndex = qMin(row, cameraList.size() - 1);
+        else if (activeCameraIndex > row)
+            activeCameraIndex--;
+
+        // 列表删空时兜底补一个默认相机，保证 [Camera] 始终有效
+        if (cameraList.isEmpty())
+        {
+            CameraConfig cfg;
+            cfg.name = QStringLiteral("相机1");
+            cameraList.append(cfg);
+            activeCameraIndex = 0;
+        }
+
+        saveCameraListToINI();
+        // 删除后选中同位置的下一个（删末尾则上一个）
+        rebuildCameraList(qMin(row, cameraList.size() - 1));
+
+        // 删除的是当前相机时，重启相机线程切换到新的当前相机
+        if (removedActive && THREAD1_cam1->isRunning())
+        {
+            m_autoRestartCamera = true;
+            cam->stop_camera();
+        } });
+
+    // 设为当前相机
+    connect(ui->btn_setActiveCamera, &QPushButton::clicked, [this]()
+            {
+        int row = ui->listWidget_camera->currentRow();
+        if (row < 0)
+            return;
+        activeCameraIndex = row;
+        saveCameraListToINI();
+        rebuildCameraList(row);
+        if (THREAD1_cam1->isRunning())
+        {
+            m_autoRestartCamera = true;
+            cam->stop_camera();
+        } });
+
+    // 字段编辑辅助：取当前行 -> 判空 -> 改字段 -> 保存，返回行号（-1 表示无选中）
+    auto editCameraField = [this](auto &&setter) -> int
+    {
+        int row = ui->listWidget_camera->currentRow();
+        if (row < 0)
+            return -1;
+        setter(cameraList[row]);
+        saveCameraListToINI();
+        return row; };
+
+    // 名称编辑
+    connect(ui->lineEdit_cameraName, &QLineEdit::textEdited, [this, editCameraField](const QString &text)
+            {
+        int row = editCameraField([&](CameraConfig &cfg) { cfg.name = text; });
+        if (row >= 0)
+            updateCameraItemText(row); });
+
+    // 模式切换
+    connect(ui->cb_cameraMode, QOverload<int>::of(&QComboBox::currentIndexChanged), [this](int index)
+            {
+        int row = ui->listWidget_camera->currentRow();
+        if (row < 0)
+            return;
+        cameraList[row].mode = index;
+        switchCameraEditPage();
+        updateCameraItemText(row);
+        saveCameraListToINI();
+
+        // 切换的是当前相机时，重启线程以应用新模式
+        if (row == activeCameraIndex && THREAD1_cam1->isRunning())
+        {
+            m_autoRestartCamera = true;
+            cam->stop_camera();
+        } });
+
+    // 本地视频路径
+    connect(ui->lineEdit_cameraVideoPath, &QLineEdit::textEdited, [this, editCameraField](const QString &text)
+            { editCameraField([&](CameraConfig &cfg)
+                              { cfg.videoPath = text; }); });
+
+    // 浏览视频文件
+    connect(ui->btn_browseVideoPath, &QPushButton::clicked, [this]()
+            {
+        int row = ui->listWidget_camera->currentRow();
+        if (row < 0)
+            return;
+        QString path = QFileDialog::getOpenFileName(this, QStringLiteral("选择视频文件"), cameraList[row].videoPath, QStringLiteral("视频文件 (*.mp4 *.avi *.mkv *.flv);;所有文件 (*.*)"));
+        if (path.isEmpty())
+            return;
+        cameraList[row].videoPath = path;
+        ui->lineEdit_cameraVideoPath->setText(path);
+        saveCameraListToINI();
+
+        // 切换的是当前相机时，重启线程以应用新路径
+        if (row == activeCameraIndex && THREAD1_cam1->isRunning())
+        {
+            m_autoRestartCamera = true;
+            cam->stop_camera();
+        } });
+
+    // 海康监控IP
+    connect(ui->lineEdit_cameraIp, &QLineEdit::textEdited, [this, editCameraField](const QString &text)
+            { editCameraField([&](CameraConfig &cfg)
+                              { cfg.cameraIp = text; }); });
+
+    // 海康监控端口
+    connect(ui->spinBox_cameraPort, QOverload<int>::of(&QSpinBox::valueChanged), [this, editCameraField](int value)
+            { editCameraField([&](CameraConfig &cfg)
+                              { cfg.cameraPort = value; }); });
+
+    // 海康监控用户名
+    connect(ui->lineEdit_cameraUsername, &QLineEdit::textEdited, [this, editCameraField](const QString &text)
+            { editCameraField([&](CameraConfig &cfg)
+                              { cfg.cameraUsername = text; }); });
+
+    // 海康监控密码
+    connect(ui->lineEdit_cameraPassword, &QLineEdit::textEdited, [this, editCameraField](const QString &text)
+            { editCameraField([&](CameraConfig &cfg)
+                              { cfg.cameraPassword = text; }); });
+
+    // 海康工业相机序列号
+    connect(ui->lineEdit_mvccSerialNumber, &QLineEdit::textEdited, [this, editCameraField](const QString &text)
+            { editCameraField([&](CameraConfig &cfg)
+                              { cfg.mvccSerialNumber = text; }); });
+
+    // 海康工业相机IP
+    connect(ui->lineEdit_mvccIp, &QLineEdit::textEdited, [this, editCameraField](const QString &text)
+            { editCameraField([&](CameraConfig &cfg)
+                              { cfg.mvccIp = text; }); });
+
+    // 连接参数修改完成后（回车/失焦）重启当前相机线程以应用新配置
+    auto restartActiveCameraIfNeeded = [this]()
+    {
+        int row = ui->listWidget_camera->currentRow();
+        if (row < 0 || row != activeCameraIndex || !THREAD1_cam1->isRunning())
+            return;
+        m_autoRestartCamera = true;
+        cam->stop_camera();
+    };
+    connect(ui->lineEdit_cameraVideoPath, &QLineEdit::editingFinished, this, restartActiveCameraIfNeeded);
+    connect(ui->lineEdit_cameraIp, &QLineEdit::editingFinished, this, restartActiveCameraIfNeeded);
+    connect(ui->spinBox_cameraPort, &QSpinBox::editingFinished, this, restartActiveCameraIfNeeded);
+    connect(ui->lineEdit_cameraUsername, &QLineEdit::editingFinished, this, restartActiveCameraIfNeeded);
+    connect(ui->lineEdit_cameraPassword, &QLineEdit::editingFinished, this, restartActiveCameraIfNeeded);
+    connect(ui->lineEdit_mvccSerialNumber, &QLineEdit::editingFinished, this, restartActiveCameraIfNeeded);
+    connect(ui->lineEdit_mvccIp, &QLineEdit::editingFinished, this, restartActiveCameraIfNeeded);
 }
 
 void MainWindow::initModelSettingControls()

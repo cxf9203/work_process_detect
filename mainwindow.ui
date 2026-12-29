@@ -1132,14 +1132,14 @@ QPushButton:pressed {
            <x>0</x>
            <y>0</y>
            <width>573</width>
-           <height>2466</height>
+           <height>2836</height>
           </rect>
          </property>
          <widget class="QGroupBox" name="groupBox_ROI">
           <property name="geometry">
            <rect>
             <x>30</x>
-            <y>874</y>
+            <y>1244</y>
             <width>471</width>
             <height>431</height>
            </rect>
@@ -1501,7 +1501,7 @@ QLabel:disabled {
           <property name="geometry">
            <rect>
             <x>30</x>
-            <y>1325</y>
+            <y>1695</y>
             <width>471</width>
             <height>508</height>
            </rect>
@@ -1934,7 +1934,7 @@ QPushButton:pressed {
           <property name="geometry">
            <rect>
             <x>30</x>
-            <y>1853</y>
+            <y>2223</y>
             <width>471</width>
             <height>346</height>
            </rect>
@@ -2103,6 +2103,10 @@ QPushButton:pressed {
 
 QPushButton:hover {
     background-color: #388e3c;
+}
+
+QPushButton:pressed {
+    background-color: #1b5e20;
 }</string>
                      </property>
                      <property name="text">
@@ -2126,6 +2130,10 @@ QPushButton:hover {
 
 QPushButton:hover {
     background-color: #d32f2f;
+}
+
+QPushButton:pressed {
+    background-color: #b71c1c;
 }</string>
                      </property>
                      <property name="text">
@@ -2149,6 +2157,10 @@ QPushButton:hover {
 
 QPushButton:hover {
     background-color: #616161;
+}
+
+QPushButton:pressed {
+    background-color: #212121;
 }</string>
                      </property>
                      <property name="text">
@@ -2188,7 +2200,7 @@ QPushButton:hover {
           <property name="geometry">
            <rect>
             <x>30</x>
-            <y>20</y>
+            <y>390</y>
             <width>471</width>
             <height>151</height>
            </rect>
@@ -2314,7 +2326,7 @@ QLabel:disabled {
           <property name="geometry">
            <rect>
             <x>30</x>
-            <y>191</y>
+            <y>561</y>
             <width>471</width>
             <height>151</height>
            </rect>
@@ -2428,7 +2440,7 @@ QLabel:disabled {
           <property name="geometry">
            <rect>
             <x>30</x>
-            <y>2219</y>
+            <y>2589</y>
             <width>471</width>
             <height>227</height>
            </rect>
@@ -2545,7 +2557,7 @@ QLabel:disabled {
           <property name="geometry">
            <rect>
             <x>30</x>
-            <y>362</y>
+            <y>732</y>
             <width>471</width>
             <height>221</height>
            </rect>
@@ -2667,7 +2679,7 @@ QLabel:disabled {
           <property name="geometry">
            <rect>
             <x>30</x>
-            <y>603</y>
+            <y>973</y>
             <width>471</width>
             <height>251</height>
            </rect>
@@ -2831,6 +2843,423 @@ QLabel:disabled {
               </widget>
              </item>
             </layout>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QGroupBox" name="groupBox_cameraSetting">
+          <property name="geometry">
+           <rect>
+            <x>30</x>
+            <y>20</y>
+            <width>471</width>
+            <height>350</height>
+           </rect>
+          </property>
+          <property name="title">
+           <string>相机设置</string>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_cameraSetting">
+           <item>
+            <widget class="QCheckBox" name="cb_lockCameraSetting">
+             <property name="font">
+              <font>
+               <family>Arial</family>
+               <pointsize>12</pointsize>
+               <weight>75</weight>
+               <bold>true</bold>
+              </font>
+             </property>
+             <property name="text">
+              <string>锁定所有参数</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QListWidget" name="listWidget_camera"/>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_cameraBtns">
+             <item>
+              <widget class="QPushButton" name="btn_addCamera">
+               <property name="styleSheet">
+                <string notr="true">QPushButton {
+    background-color: #2e7d32;
+}
+
+QPushButton:hover {
+    background-color: #388e3c;
+}
+
+QPushButton:pressed {
+    background-color: #1b5e20;
+}</string>
+               </property>
+               <property name="text">
+                <string>添加</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btn_copyCamera">
+               <property name="styleSheet">
+                <string notr="true">QPushButton {
+    background-color: #1976d2;
+}
+
+QPushButton:hover {
+    background-color: #1e88e5;
+}
+
+QPushButton:pressed {
+    background-color: #0d47a1;
+}</string>
+               </property>
+               <property name="text">
+                <string>复制</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btn_removeCamera">
+               <property name="styleSheet">
+                <string notr="true">QPushButton {
+    background-color: #c62828;
+}
+
+QPushButton:hover {
+    background-color: #d32f2f;
+}
+
+QPushButton:pressed {
+    background-color: #b71c1c;
+}</string>
+               </property>
+               <property name="text">
+                <string>删除</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btn_setActiveCamera">
+               <property name="styleSheet">
+                <string notr="true">QPushButton {
+    background-color: #ef6c00;
+}
+
+QPushButton:hover {
+    background-color: #f57c00;
+}
+
+QPushButton:pressed {
+    background-color: #e65100;
+}</string>
+               </property>
+               <property name="text">
+                <string>设为当前</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QGridLayout" name="gridLayout_cameraEdit">
+             <item row="0" column="0">
+              <widget class="QLabel" name="label_cameraName">
+               <property name="font">
+                <font>
+                 <family>Arial</family>
+                 <pointsize>12</pointsize>
+                </font>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+               </property>
+               <property name="text">
+                <string>名称:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <widget class="QLineEdit" name="lineEdit_cameraName">
+               <property name="font">
+                <font>
+                 <family>Arial</family>
+                 <pointsize>12</pointsize>
+                </font>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="2">
+              <widget class="QLabel" name="label_cameraMode">
+               <property name="font">
+                <font>
+                 <family>Arial</family>
+                 <pointsize>12</pointsize>
+                </font>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+               </property>
+               <property name="text">
+                <string>模式:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="3">
+              <widget class="QComboBox" name="cb_cameraMode">
+               <property name="font">
+                <font>
+                 <family>Arial</family>
+                 <pointsize>12</pointsize>
+                </font>
+               </property>
+               <item>
+                <property name="text">
+                 <string>本地视频</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>海康监控</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>海康工业相机</string>
+                </property>
+               </item>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QStackedWidget" name="stackedWidget_camera">
+             <property name="currentIndex">
+              <number>0</number>
+             </property>
+             <widget class="QWidget" name="widget_local">
+              <layout class="QGridLayout" name="gridLayout_local">
+               <item row="0" column="0">
+                <widget class="QLabel" name="label_cameraVideoPath">
+                 <property name="font">
+                  <font>
+                   <family>Arial</family>
+                   <pointsize>12</pointsize>
+                  </font>
+                 </property>
+                 <property name="styleSheet">
+                  <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                 </property>
+                 <property name="text">
+                  <string>视频路径:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QLineEdit" name="lineEdit_cameraVideoPath">
+                 <property name="font">
+                  <font>
+                   <family>Arial</family>
+                   <pointsize>12</pointsize>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="2">
+                <widget class="QPushButton" name="btn_browseVideoPath">
+                 <property name="text">
+                  <string>浏览</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+             <widget class="QWidget" name="widget_hcn">
+              <layout class="QGridLayout" name="gridLayout_hcn">
+               <item row="0" column="0">
+                <widget class="QLabel" name="label_cameraIp">
+                 <property name="font">
+                  <font>
+                   <family>Arial</family>
+                   <pointsize>12</pointsize>
+                  </font>
+                 </property>
+                 <property name="styleSheet">
+                  <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                 </property>
+                 <property name="text">
+                  <string>IP:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QLineEdit" name="lineEdit_cameraIp">
+                 <property name="font">
+                  <font>
+                   <family>Arial</family>
+                   <pointsize>12</pointsize>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="2">
+                <widget class="QLabel" name="label_cameraPort">
+                 <property name="font">
+                  <font>
+                   <family>Arial</family>
+                   <pointsize>12</pointsize>
+                  </font>
+                 </property>
+                 <property name="styleSheet">
+                  <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                 </property>
+                 <property name="text">
+                  <string>端口:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="3">
+                <widget class="QSpinBox" name="spinBox_cameraPort">
+                 <property name="font">
+                  <font>
+                   <family>Arial</family>
+                   <pointsize>12</pointsize>
+                  </font>
+                 </property>
+                 <property name="maximum">
+                  <number>2147483647</number>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="0">
+                <widget class="QLabel" name="label_cameraUsername">
+                 <property name="font">
+                  <font>
+                   <family>Arial</family>
+                   <pointsize>12</pointsize>
+                  </font>
+                 </property>
+                 <property name="styleSheet">
+                  <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                 </property>
+                 <property name="text">
+                  <string>用户名:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1">
+                <widget class="QLineEdit" name="lineEdit_cameraUsername">
+                 <property name="font">
+                  <font>
+                   <family>Arial</family>
+                   <pointsize>12</pointsize>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="2">
+                <widget class="QLabel" name="label_cameraPassword">
+                 <property name="font">
+                  <font>
+                   <family>Arial</family>
+                   <pointsize>12</pointsize>
+                  </font>
+                 </property>
+                 <property name="styleSheet">
+                  <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                 </property>
+                 <property name="text">
+                  <string>密码:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="3">
+                <widget class="QLineEdit" name="lineEdit_cameraPassword">
+                 <property name="font">
+                  <font>
+                   <family>Arial</family>
+                   <pointsize>12</pointsize>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+             <widget class="QWidget" name="widget_mvcc">
+              <layout class="QGridLayout" name="gridLayout_mvcc">
+               <item row="0" column="0">
+                <widget class="QLabel" name="label_mvccSerialNumber">
+                 <property name="font">
+                  <font>
+                   <family>Arial</family>
+                   <pointsize>12</pointsize>
+                  </font>
+                 </property>
+                 <property name="styleSheet">
+                  <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                 </property>
+                 <property name="text">
+                  <string>序列号:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QLineEdit" name="lineEdit_mvccSerialNumber">
+                 <property name="font">
+                  <font>
+                   <family>Arial</family>
+                   <pointsize>12</pointsize>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="0">
+                <widget class="QLabel" name="label_mvccIp">
+                 <property name="font">
+                  <font>
+                   <family>Arial</family>
+                   <pointsize>12</pointsize>
+                  </font>
+                 </property>
+                 <property name="styleSheet">
+                  <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                 </property>
+                 <property name="text">
+                  <string>IP:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1">
+                <widget class="QLineEdit" name="lineEdit_mvccIp">
+                 <property name="font">
+                  <font>
+                   <family>Arial</family>
+                   <pointsize>12</pointsize>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </widget>
            </item>
           </layout>
          </widget>

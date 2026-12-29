@@ -34,6 +34,14 @@ public slots:
     void applyTopMost(bool checked); // 应用窗口置顶状态
     void initTopMostButton(); // 初始化置顶按钮
     void setGroupLocked(QGroupBox *group, QCheckBox *lockBox, bool locked); // 设置分组锁定状态
+    QString formatCameraText(const CameraConfig &cfg); // 格式化相机列表项文本
+    void updateCameraItemText(int row); // 更新相机列表项文本
+    void saveCameraListToINI(); // 保存相机列表到 ini
+    void loadCameraListFromINI(); // 从 ini 加载相机列表
+    void switchCameraEditPage(); // 根据模式切换堆叠页
+    void updateCameraEditState(); // 刷新相机编辑区
+    void rebuildCameraList(int row); // 重建相机列表并选中指定行
+    void initCameraSettingControls(); // 初始化相机设置分组
     void initModelSettingControls(); // 初始化模型设置分组
     void initNumberSettings(); // 初始化齿轮/螺丝标准数设置
     void initScaleImageSettings(); // 初始化图像缩放设置分组
@@ -142,6 +150,8 @@ private:
     QSlider *videoSlider = nullptr;
     QComboBox *speedCombo = nullptr;
     bool isSliderPressed = false;
+    QList<CameraConfig> cameraList;
+    int activeCameraIndex = 0;
     QList<LuosiROIConfig> luosiROIList;
 };
 

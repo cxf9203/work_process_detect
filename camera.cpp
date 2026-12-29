@@ -206,12 +206,17 @@ void Camera::run()
     yoloV8->enableLuosiROI(useLuosiROI);
     yoloV8->setLuosiROIs(luosiROIs);
 
-    m_cameraMode = static_cast<CameraMode>(settings.value("cameraMode").toInt());
-    QString videoPath = settings.value("videoPath").toString();
-    QString cameraIp = settings.value("cameraIp").toString();
-    int cameraPort = settings.value("cameraPort").toInt();
-    QString cameraUsername = settings.value("cameraUsername").toString();
-    QString cameraPassword = settings.value("cameraPassword").toString();
+    // 读取当前激活相机的配置
+    settings.beginGroup("Camera");
+    int activeCamera = settings.value("active").toInt();
+    QString camPrefix = QString("%1_").arg(activeCamera);
+    m_cameraMode = static_cast<CameraMode>(settings.value(camPrefix + "mode").toInt());
+    QString videoPath = settings.value(camPrefix + "videoPath").toString();
+    QString cameraIp = settings.value(camPrefix + "cameraIp").toString();
+    int cameraPort = settings.value(camPrefix + "cameraPort").toInt();
+    QString cameraUsername = settings.value(camPrefix + "cameraUsername").toString();
+    QString cameraPassword = settings.value(camPrefix + "cameraPassword").toString();
+    settings.endGroup();
 
     if (m_cameraMode == CAMERA_MODE_LOCAL_VIDEO)
     {
@@ -719,8 +724,12 @@ bool Camera::initMvcc()
     int nRet = MV_OK;
 
     QSettings settings(iniFilePath, QSettings::IniFormat);
-    QString mvccSerialNumber = settings.value("mvccSerialNumber").toString();
-    QString mvccIp = settings.value("mvccIp").toString();
+    settings.beginGroup("Camera");
+    int activeCamera = settings.value("active").toInt();
+    QString mvccPrefix = QString("%1_").arg(activeCamera);
+    QString mvccSerialNumber = settings.value(mvccPrefix + "mvccSerialNumber").toString();
+    QString mvccIp = settings.value(mvccPrefix + "mvccIp").toString();
+    settings.endGroup();
 
     // 清空图像队列（清除上次运行残留帧）
     {

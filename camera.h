@@ -30,6 +30,19 @@ enum CameraMode
     CAMERA_MODE_MVCC = 2
 };
 
+struct CameraConfig
+{
+    QString name = "相机";
+    int mode = CAMERA_MODE_HCNET; // 0本地视频 1海康监控 2海康工业
+    QString videoPath; // 本地视频路径
+    QString cameraIp; // 海康监控IP
+    int cameraPort = 8000; // 海康监控端口
+    QString cameraUsername; // 海康监控用户名
+    QString cameraPassword; // 海康监控密码
+    QString mvccSerialNumber; // 海康工业相机序列号
+    QString mvccIp; // 海康工业相机IP
+};
+
 struct LuosiROIConfig
 {
     bool enabled = false;
