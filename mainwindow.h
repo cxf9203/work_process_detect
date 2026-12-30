@@ -28,6 +28,7 @@ public:
     ~MainWindow();
     void showEvent(QShowEvent *event);
     void resizeEvent(QResizeEvent *event);
+    bool eventFilter(QObject *obj, QEvent *event);
 
 public slots:
     void modifyIniParameter(QString group, QString parameterName, QVariant newValue); // 修改指定分组下的单键配置（空分组=根组）
@@ -42,6 +43,7 @@ public slots:
     void updateCameraEditState(); // 刷新相机编辑区
     void rebuildCameraList(int row); // 重建相机列表并选中指定行
     void initCameraSettingControls(); // 初始化相机设置分组
+    void refreshModelList(); // 扫描模型目录刷新下拉列表
     void initModelSettingControls(); // 初始化模型设置分组
     void initNumberSettings(); // 初始化齿轮/螺丝标准数设置
     void initScaleImageSettings(); // 初始化图像缩放设置分组
@@ -114,6 +116,7 @@ private:
     QString iniFilePath = "D:\\jiance\\work_process.ini"; // 工序检测配置文件
     QString statFilePath = "D:\\jiance\\work_process_statistics.csv"; // 统计数据配置
     bool m_autoRestartCamera = false; // 模型切换后自动重启相机线程
+    QString m_modelDirPath; // 模型所在目录路径
     QTime dayStartTime; // 当日起始时间：早于该时刻的数据计入前一天
     QString lastStatDate;
     long long int history_good_number;

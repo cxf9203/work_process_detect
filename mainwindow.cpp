@@ -15,6 +15,7 @@
 #include <QHeaderView>
 #include <QMessageBox>
 #include <QFileDialog>
+#include <QMouseEvent>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent),
@@ -96,6 +97,20 @@ void MainWindow::resizeEvent(QResizeEvent *event)
         historyWindow->move(qMax(0, width() - historyWindow->width()), 0);
     if (pinBtn)
         pinBtn->move(width() - pinBtn->width() - 6, 4);
+}
+
+bool MainWindow::eventFilter(QObject *obj, QEvent *event)
+{
+    // 模型下拉框弹出前刷新列表
+    if (obj == ui->cb_modelSwitch && event->type() == QEvent::MouseButtonPress)
+        refreshModelList();
+
+    // 列表：拦截带 Ctrl 修饰键的鼠标事件
+    auto *me = dynamic_cast<QMouseEvent *>(event);
+    if (me && (me->modifiers() & Qt::ControlModifier) && qobject_cast<QListWidget *>(obj->parent()))
+        return true;
+
+    return QMainWindow::eventFilter(obj, event);
 }
 
 void MainWindow::modifyIniParameter(QString group, QString parameterName, QVariant newValue)
@@ -357,10 +372,13 @@ void MainWindow::initCameraSettingControls()
     settings.beginGroup("Camera");
     bool lockCameraSetting = settings.value("lockCameraSetting").toBool();
     settings.endGroup();
-    ui->cb_lockCameraSetting->setChecked(lockCameraSetting);
 
+    ui->cb_lockCameraSetting->setChecked(lockCameraSetting);
     rebuildCameraList(activeCameraIndex);
     setGroupLocked(ui->groupBox_cameraSetting, ui->cb_lockCameraSetting, lockCameraSetting);
+
+    // 拦截带 Ctrl 修饰键的鼠标事件
+    ui->listWidget_camera->viewport()->installEventFilter(this);
 
     // 锁定相机设置
     connect(ui->cb_lockCameraSetting, &QCheckBox::toggled, [this](bool checked)
@@ -548,13 +566,42 @@ void MainWindow::initCameraSettingControls()
     connect(ui->lineEdit_mvccIp, &QLineEdit::editingFinished, this, restartActiveCameraIfNeeded);
 }
 
+void MainWindow::refreshModelList()
+{
+    QSettings settings(iniFilePath, QSettings::IniFormat);
+    settings.beginGroup("Model");
+    QString modelPath = settings.value("modelPath").toString();
+    settings.endGroup();
+
+    // 模型切换下拉框
+    QFileInfo info(modelPath);
+    m_modelDirPath = info.absolutePath();
+    QString currentName = info.fileName();
+
+    // 扫描模型目录下的 onnx 文件
+    QStringList models;
+    if (!m_modelDirPath.isEmpty())
+        models = QDir(m_modelDirPath).entryList({"*.onnx"}, QDir::Files, QDir::Name);
+
+    // 当前模型若不在扫描结果中（如目录不存在），仍加入列表
+    if (!currentName.isEmpty() && !models.contains(currentName))
+        models.prepend(currentName);
+
+    ui->cb_modelSwitch->blockSignals(true);
+    ui->cb_modelSwitch->clear();
+    ui->cb_modelSwitch->addItems(models);
+    int index = models.indexOf(currentName);
+    if (index >= 0)
+        ui->cb_modelSwitch->setCurrentIndex(index);
+    ui->cb_modelSwitch->blockSignals(false);
+}
+
 void MainWindow::initModelSettingControls()
 {
     QSettings settings(iniFilePath, QSettings::IniFormat);
     settings.beginGroup("Model");
     bool lockModelSetting = settings.value("lockModelSetting").toBool();
     int sliderValue = settings.value("probabilityThreshold").toInt();
-    QString modelPath = settings.value("modelPath").toString();
     settings.endGroup();
 
     ui->cb_lockModelSetting->setChecked(lockModelSetting);
@@ -562,28 +609,11 @@ void MainWindow::initModelSettingControls()
     float threshold = sliderValue / 100.0f;
     ui->label_prob_threshold_display->setText(QString("%1").arg(threshold, 0, 'f', 2));
     cam->setProbabilityThreshold(threshold);
+    refreshModelList(); // 刷新模型列表
     setGroupLocked(ui->groupBox_modelSetting, ui->cb_lockModelSetting, lockModelSetting);
 
-    // 模型切换下拉框
-    QFileInfo info(modelPath);
-    QString dirPath = info.absolutePath();
-    QString currentName = info.fileName();
-
-    // 扫描模型目录下的 onnx 文件
-    QStringList models;
-    if (!dirPath.isEmpty())
-        models = QDir(dirPath).entryList({"*.onnx"}, QDir::Files, QDir::Name);
-
-    // 当前模型若不在扫描结果中（如目录不存在），仍加入列表
-    if (!currentName.isEmpty() && !models.contains(currentName))
-        models.prepend(currentName);
-
-    ui->cb_modelSwitch->clear();
-    ui->cb_modelSwitch->addItems(models);
-
-    int index = models.indexOf(currentName);
-    if (index >= 0)
-        ui->cb_modelSwitch->setCurrentIndex(index);
+    // 下拉框安装事件过滤器，弹出前刷新列表
+    ui->cb_modelSwitch->installEventFilter(this);
 
     // 锁定模型设置
     connect(ui->cb_lockModelSetting, &QCheckBox::toggled, [this](bool checked)
@@ -601,12 +631,12 @@ void MainWindow::initModelSettingControls()
         cam->setProbabilityThreshold(t); });
 
     // 切换模型：写入配置并重启相机线程立即重载
-    connect(ui->cb_modelSwitch, &QComboBox::currentTextChanged, [this, dirPath](const QString &name)
+    connect(ui->cb_modelSwitch, &QComboBox::currentTextChanged, [this](const QString &name)
             {
         if (name.isEmpty())
             return;
 
-        QString newPath = dirPath + "/" + name;
+        QString newPath = m_modelDirPath + "/" + name;
         modifyIniParameter("Model", "modelPath", newPath);
 
         if (THREAD1_cam1->isRunning())
@@ -915,18 +945,11 @@ void MainWindow::updateLuosiROIItemText(int row)
 void MainWindow::saveLuosiROIToINI()
 {
     QSettings settings(iniFilePath, QSettings::IniFormat);
-    // 先读取组级开关，避免 remove 整组后丢失
-    settings.beginGroup("LuosiROI");
-    bool lockLuosiROI = settings.value("lockLuosiROI").toBool();
-    bool enabled = settings.value("enabled").toBool();
-    bool useReachedCount = settings.value("useReachedCount").toBool();
-    settings.endGroup();
-
     settings.remove("LuosiROI");
     settings.beginGroup("LuosiROI");
-    settings.setValue("lockLuosiROI", lockLuosiROI);
-    settings.setValue("enabled", enabled);
-    settings.setValue("useReachedCount", useReachedCount);
+    settings.setValue("lockLuosiROI", ui->cb_lockLuosiROI->isChecked());
+    settings.setValue("enabled", ui->cb_enableLuosiROI->isChecked());
+    settings.setValue("useReachedCount", ui->cb_luosiROI_useReachedCount->isChecked());
     settings.setValue("count", luosiROIList.size());
     for (int i = 0; i < luosiROIList.size(); ++i)
     {
@@ -1058,6 +1081,9 @@ void MainWindow::initLuosiROIControls()
     setGroupLocked(ui->groupBox_luosiROI, ui->cb_lockLuosiROI, lockLuosiROI);
     reselectLuosiROI(-1);
     syncLuosiROIToCamera();
+
+    // 拦截带 Ctrl 修饰键的鼠标事件
+    ui->listWidget_luosiROI->viewport()->installEventFilter(this);
 
     // 锁定螺丝ROI设置
     connect(ui->cb_lockLuosiROI, &QCheckBox::toggled, [this](bool checked)
@@ -1344,8 +1370,11 @@ void MainWindow::initActionControls()
     ui->listWidget_order->addItems(settings.value("OrderList").toStringList());
     settings.endGroup();
 
-    setGroupLocked(ui->groupBox_actionControl, ui->cb_lockActionControl, lockActionControl);
     applyActionConfig();
+    setGroupLocked(ui->groupBox_actionControl, ui->cb_lockActionControl, lockActionControl);
+
+    // 拦截带 Ctrl 修饰键的鼠标事件
+    ui->listWidget_order->viewport()->installEventFilter(this);
 
     // 锁定动作配置
     connect(ui->cb_lockActionControl, &QCheckBox::toggled, [this](bool checked)
