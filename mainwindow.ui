@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
  <class>MainWindow</class>
  <widget class="QMainWindow" name="MainWindow">
@@ -121,6 +121,28 @@ QSlider::handle:horizontal:disabled {
 
 QSlider::sub-page:horizontal:disabled {
     background: #555555;
+}
+
+QTabBar::tab {
+    background: #3d3d3d;
+    color: #ffffff;
+    border: 1px solid #555;
+    border-bottom: none;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    padding: 8px 16px;
+    margin-right: 2px;
+    width: 70px;
+    font-weight: bold;
+}
+
+QTabBar::tab:selected {
+    background: #2e7d32;
+    border-color: #2e7d32;
+}
+
+QTabBar::tab:hover:!selected {
+    background: #5a5a5a;
 }</string>
   </property>
   <widget class="QWidget" name="centralwidget">
@@ -384,7 +406,7 @@ QPushButton:pressed {
       <x>1170</x>
       <y>230</y>
       <width>591</width>
-      <height>601</height>
+      <height>623</height>
      </rect>
     </property>
     <property name="currentIndex">
@@ -1119,1790 +1141,89 @@ QPushButton:pressed {
     <widget class="QWidget" name="page_2">
      <layout class="QVBoxLayout" name="verticalLayout_page2">
       <item>
-       <widget class="QScrollArea" name="scrollArea">
-        <property name="horizontalScrollBarPolicy">
-         <enum>Qt::ScrollBarAlwaysOff</enum>
+       <widget class="QTabWidget" name="tabWidget_settings">
+        <property name="currentIndex">
+         <number>0</number>
         </property>
-        <property name="widgetResizable">
-         <bool>false</bool>
-        </property>
-        <widget class="QWidget" name="scrollAreaWidgetContents">
-         <property name="geometry">
-          <rect>
-           <x>0</x>
-           <y>0</y>
-           <width>573</width>
-           <height>2836</height>
-          </rect>
-         </property>
-         <widget class="QGroupBox" name="groupBox_ROI">
-          <property name="geometry">
-           <rect>
-            <x>30</x>
-            <y>1244</y>
-            <width>471</width>
-            <height>431</height>
-           </rect>
-          </property>
-          <property name="title">
-           <string>ROI 设置</string>
-          </property>
-          <layout class="QVBoxLayout" name="verticalLayout_roi">
-           <item>
-            <widget class="QCheckBox" name="cb_lockROI">
-             <property name="font">
-              <font>
-               <family>Arial</family>
-               <pointsize>12</pointsize>
-               <weight>75</weight>
-               <bold>true</bold>
-              </font>
+        <widget class="QWidget" name="tab_collect">
+         <attribute name="title">
+          <string>采集与识别</string>
+         </attribute>
+         <layout class="QVBoxLayout" name="vl_collect">
+          <item>
+           <widget class="QScrollArea" name="scrollArea_collect">
+            <property name="horizontalScrollBarPolicy">
+             <enum>Qt::ScrollBarAlwaysOff</enum>
+            </property>
+            <property name="widgetResizable">
+             <bool>false</bool>
+            </property>
+            <widget class="QWidget" name="scrollContents_collect">
+             <property name="geometry">
+              <rect>
+               <x>0</x>
+               <y>0</y>
+               <width>575</width>
+               <height>732</height>
+              </rect>
              </property>
-             <property name="text">
-              <string>锁定所有参数</string>
-             </property>
-            </widget>
-           </item>
-           <item>
-            <widget class="QWidget" name="ROIControls" native="true">
-             <layout class="QVBoxLayout" name="verticalLayout_roiControls">
-              <item>
-               <widget class="QCheckBox" name="cb_enableROI">
-                <property name="font">
-                 <font>
-                  <family>Arial</family>
-                  <pointsize>14</pointsize>
-                 </font>
-                </property>
-                <property name="text">
-                 <string>启用 ROI 检测</string>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <layout class="QGridLayout" name="gridLayout_roi">
-                <item row="0" column="0">
-                 <widget class="QLabel" name="label_roi_x">
-                  <property name="font">
-                   <font>
-                    <family>Arial</family>
-                    <pointsize>14</pointsize>
-                   </font>
-                  </property>
-                  <property name="styleSheet">
-                   <string notr="true">QLabel {
-    padding: 5px;
-}</string>
-                  </property>
-                  <property name="text">
-                   <string>ROI X:</string>
-                  </property>
-                 </widget>
-                </item>
-                <item row="0" column="1">
-                 <widget class="QSpinBox" name="spinBox_roi_x">
-                  <property name="font">
-                   <font>
-                    <family>Arial</family>
-                    <pointsize>14</pointsize>
-                   </font>
-                  </property>
-                  <property name="maximum">
-                   <number>2147483647</number>
-                  </property>
-                 </widget>
-                </item>
-                <item row="1" column="0">
-                 <widget class="QLabel" name="label_roi_y">
-                  <property name="font">
-                   <font>
-                    <family>Arial</family>
-                    <pointsize>14</pointsize>
-                   </font>
-                  </property>
-                  <property name="styleSheet">
-                   <string notr="true">QLabel {
-    padding: 5px;
-}</string>
-                  </property>
-                  <property name="text">
-                   <string>ROI Y:</string>
-                  </property>
-                 </widget>
-                </item>
-                <item row="1" column="1">
-                 <widget class="QSpinBox" name="spinBox_roi_y">
-                  <property name="font">
-                   <font>
-                    <family>Arial</family>
-                    <pointsize>14</pointsize>
-                   </font>
-                  </property>
-                  <property name="maximum">
-                   <number>2147483647</number>
-                  </property>
-                 </widget>
-                </item>
-                <item row="2" column="0">
-                 <widget class="QLabel" name="label_roi_w">
-                  <property name="font">
-                   <font>
-                    <family>Arial</family>
-                    <pointsize>14</pointsize>
-                   </font>
-                  </property>
-                  <property name="styleSheet">
-                   <string notr="true">QLabel {
-    padding: 5px;
-}</string>
-                  </property>
-                  <property name="text">
-                   <string>ROI W:</string>
-                  </property>
-                 </widget>
-                </item>
-                <item row="2" column="1">
-                 <widget class="QSpinBox" name="spinBox_roi_w">
-                  <property name="font">
-                   <font>
-                    <family>Arial</family>
-                    <pointsize>14</pointsize>
-                   </font>
-                  </property>
-                  <property name="maximum">
-                   <number>2147483647</number>
-                  </property>
-                 </widget>
-                </item>
-                <item row="3" column="0">
-                 <widget class="QLabel" name="label_roi_h">
-                  <property name="font">
-                   <font>
-                    <family>Arial</family>
-                    <pointsize>14</pointsize>
-                   </font>
-                  </property>
-                  <property name="styleSheet">
-                   <string notr="true">QLabel {
-    padding: 5px;
-}</string>
-                  </property>
-                  <property name="text">
-                   <string>ROI H:</string>
-                  </property>
-                 </widget>
-                </item>
-                <item row="3" column="1">
-                 <widget class="QSpinBox" name="spinBox_roi_h">
-                  <property name="font">
-                   <font>
-                    <family>Arial</family>
-                    <pointsize>14</pointsize>
-                   </font>
-                  </property>
-                  <property name="maximum">
-                   <number>2147483647</number>
-                  </property>
-                 </widget>
-                </item>
-               </layout>
-              </item>
-             </layout>
-            </widget>
-           </item>
-           <item>
-            <widget class="QWidget" name="DisplayControls" native="true">
-             <layout class="QVBoxLayout" name="verticalLayout_displayControls">
-              <item>
-               <widget class="QLabel" name="label_display_settings">
-                <property name="font">
-                 <font>
-                  <family>Arial</family>
-                  <pointsize>14</pointsize>
-                 </font>
-                </property>
-                <property name="text">
-                 <string>显示设置</string>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <layout class="QGridLayout" name="gridLayout_display">
-                <item row="0" column="1">
-                 <widget class="QPushButton" name="btn_colorPicker">
-                  <property name="maximumSize">
-                   <size>
-                    <width>60</width>
-                    <height>22</height>
-                   </size>
-                  </property>
-                  <property name="text">
-                   <string/>
-                  </property>
-                 </widget>
-                </item>
-                <item row="0" column="0">
-                 <widget class="QLabel" name="label_color">
-                  <property name="font">
-                   <font>
-                    <family>Arial</family>
-                    <pointsize>14</pointsize>
-                   </font>
-                  </property>
-                  <property name="styleSheet">
-                   <string notr="true">QLabel {
-    padding: 5px;
-}</string>
-                  </property>
-                  <property name="text">
-                   <string>颜色:</string>
-                  </property>
-                 </widget>
-                </item>
-                <item row="1" column="2">
-                 <widget class="QLabel" name="label_opacity_display">
-                  <property name="font">
-                   <font>
-                    <family>Arial</family>
-                    <pointsize>14</pointsize>
-                    <weight>75</weight>
-                    <bold>true</bold>
-                   </font>
-                  </property>
-                  <property name="styleSheet">
-                   <string notr="true">QLabel {
-    color: #00ff00;
-    background-color: #1e1e1e;
-    border: 1px solid #555;
-    border-radius: 5px;
-    padding: 5px;
-    min-width: 70px;
-}
-
-QLabel:disabled {
-    color: #888888;
-    background-color: #2d2d2d;
-}</string>
-                  </property>
-                  <property name="text">
-                   <string>50%</string>
-                  </property>
-                  <property name="alignment">
-                   <set>Qt::AlignCenter</set>
-                  </property>
-                 </widget>
-                </item>
-                <item row="2" column="0">
-                 <widget class="QLabel" name="label_line_width">
-                  <property name="font">
-                   <font>
-                    <family>Arial</family>
-                    <pointsize>14</pointsize>
-                   </font>
-                  </property>
-                  <property name="styleSheet">
-                   <string notr="true">QLabel {
-    padding: 5px;
-}</string>
-                  </property>
-                  <property name="text">
-                   <string>线宽:</string>
-                  </property>
-                 </widget>
-                </item>
-                <item row="1" column="1">
-                 <widget class="QSlider" name="slider_opacity">
-                  <property name="maximum">
-                   <number>100</number>
-                  </property>
-                  <property name="value">
-                   <number>50</number>
-                  </property>
-                  <property name="orientation">
-                   <enum>Qt::Horizontal</enum>
-                  </property>
-                 </widget>
-                </item>
-                <item row="1" column="0">
-                 <widget class="QLabel" name="label_opacity">
-                  <property name="font">
-                   <font>
-                    <family>Arial</family>
-                    <pointsize>14</pointsize>
-                   </font>
-                  </property>
-                  <property name="styleSheet">
-                   <string notr="true">QLabel {
-    padding: 5px;
-}</string>
-                  </property>
-                  <property name="text">
-                   <string>透明度:</string>
-                  </property>
-                 </widget>
-                </item>
-                <item row="2" column="1">
-                 <widget class="QSlider" name="slider_line_width">
-                  <property name="minimum">
-                   <number>-1</number>
-                  </property>
-                  <property name="maximum">
-                   <number>100</number>
-                  </property>
-                  <property name="value">
-                   <number>5</number>
-                  </property>
-                  <property name="orientation">
-                   <enum>Qt::Horizontal</enum>
-                  </property>
-                 </widget>
-                </item>
-                <item row="2" column="2">
-                 <widget class="QLabel" name="label_line_width_display">
-                  <property name="font">
-                   <font>
-                    <family>Arial</family>
-                    <pointsize>14</pointsize>
-                    <weight>75</weight>
-                    <bold>true</bold>
-                   </font>
-                  </property>
-                  <property name="styleSheet">
-                   <string notr="true">QLabel {
-    color: #00ff00;
-    background-color: #1e1e1e;
-    border: 1px solid #555;
-    border-radius: 5px;
-    padding: 5px;
-    min-width: 70px;
-}
-
-QLabel:disabled {
-    color: #888888;
-    background-color: #2d2d2d;
-}</string>
-                  </property>
-                  <property name="text">
-                   <string>5</string>
-                  </property>
-                  <property name="alignment">
-                   <set>Qt::AlignCenter</set>
-                  </property>
-                 </widget>
-                </item>
-               </layout>
-              </item>
-             </layout>
-            </widget>
-           </item>
-          </layout>
-         </widget>
-         <widget class="QGroupBox" name="groupBox_luosiROI">
-          <property name="geometry">
-           <rect>
-            <x>30</x>
-            <y>1695</y>
-            <width>471</width>
-            <height>508</height>
-           </rect>
-          </property>
-          <property name="title">
-           <string>螺丝ROI检测</string>
-          </property>
-          <layout class="QVBoxLayout" name="verticalLayout_luosiROI">
-           <item>
-            <layout class="QHBoxLayout" name="horizontalLayout_luosiROI_top">
-             <item>
-              <widget class="QCheckBox" name="cb_lockLuosiROI">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>12</pointsize>
-                 <weight>75</weight>
-                 <bold>true</bold>
-                </font>
-               </property>
-               <property name="text">
-                <string>锁定所有参数</string>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QCheckBox" name="cb_enableLuosiROI">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>12</pointsize>
-                </font>
-               </property>
-               <property name="text">
-                <string>启用螺丝ROI</string>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QCheckBox" name="cb_luosiROI_useReachedCount">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>12</pointsize>
-                </font>
-               </property>
-               <property name="text">
-                <string>按ROI达标计数</string>
-               </property>
-              </widget>
-             </item>
-            </layout>
-           </item>
-           <item>
-            <widget class="QLabel" name="label_luosiROI_tip">
-             <property name="font">
-              <font>
-               <family>Arial</family>
-               <pointsize>10</pointsize>
-              </font>
-             </property>
-             <property name="styleSheet">
-              <string notr="true">QLabel {
-    color: #888888;
-}</string>
-             </property>
-             <property name="text">
-              <string>提示：设置多个ROI区域，只识别区域内的螺丝（ROI为空时识别全部）</string>
-             </property>
-            </widget>
-           </item>
-           <item>
-            <widget class="QListWidget" name="listWidget_luosiROI"/>
-           </item>
-           <item>
-            <layout class="QHBoxLayout" name="horizontalLayout_luosiROI_btns">
-             <item>
-              <widget class="QPushButton" name="btn_addLuosiROI">
-               <property name="styleSheet">
-                <string notr="true">QPushButton {
-    background-color: #2e7d32;
-}
-
-QPushButton:hover {
-    background-color: #388e3c;
-}
-
-QPushButton:pressed {
-    background-color: #1b5e20;
-}</string>
-               </property>
-               <property name="text">
-                <string>添加</string>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QPushButton" name="btn_copyLuosiROI">
-               <property name="styleSheet">
-                <string notr="true">QPushButton {
-    background-color: #1976d2;
-}
-
-QPushButton:hover {
-    background-color: #1e88e5;
-}
-
-QPushButton:pressed {
-    background-color: #0d47a1;
-}</string>
-               </property>
-               <property name="text">
-                <string>复制</string>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QPushButton" name="btn_removeLuosiROI">
-               <property name="styleSheet">
-                <string notr="true">QPushButton {
-    background-color: #c62828;
-}
-
-QPushButton:hover {
-    background-color: #d32f2f;
-}
-
-QPushButton:pressed {
-    background-color: #b71c1c;
-}</string>
-               </property>
-               <property name="text">
-                <string>删除</string>
-               </property>
-              </widget>
-             </item>
-            </layout>
-           </item>
-           <item>
-            <widget class="QCheckBox" name="cb_luosiROI_enabled">
-             <property name="font">
-              <font>
-               <pointsize>14</pointsize>
-              </font>
-             </property>
-             <property name="text">
-              <string>启用该ROI</string>
-             </property>
-            </widget>
-           </item>
-           <item>
-            <layout class="QGridLayout" name="gridLayout_luosiROI_coord">
-             <item row="0" column="0">
-              <widget class="QLabel" name="label_luosiROI_x">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-    padding: 5px;
-}</string>
-               </property>
-               <property name="text">
-                <string>ROI X:</string>
-               </property>
-              </widget>
-             </item>
-             <item row="0" column="1">
-              <widget class="QSpinBox" name="spinBox_luosiROI_x">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="maximum">
-                <number>2147483647</number>
-               </property>
-              </widget>
-             </item>
-             <item row="0" column="2">
-              <widget class="QLabel" name="label_luosiROI_y">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-    padding: 5px;
-}</string>
-               </property>
-               <property name="text">
-                <string>ROI Y:</string>
-               </property>
-              </widget>
-             </item>
-             <item row="0" column="3">
-              <widget class="QSpinBox" name="spinBox_luosiROI_y">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="maximum">
-                <number>2147483647</number>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="0">
-              <widget class="QLabel" name="label_luosiROI_w">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-    padding: 5px;
-}</string>
-               </property>
-               <property name="text">
-                <string>ROI W:</string>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="1">
-              <widget class="QSpinBox" name="spinBox_luosiROI_w">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="maximum">
-                <number>2147483647</number>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="2">
-              <widget class="QLabel" name="label_luosiROI_h">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-    padding: 5px;
-}</string>
-               </property>
-               <property name="text">
-                <string>ROI H:</string>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="3">
-              <widget class="QSpinBox" name="spinBox_luosiROI_h">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="maximum">
-                <number>2147483647</number>
-               </property>
-              </widget>
-             </item>
-             <item row="2" column="0">
-              <widget class="QLabel" name="label_luosiROI_color">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-    padding: 5px;
-}</string>
-               </property>
-               <property name="text">
-                <string>颜色:</string>
-               </property>
-              </widget>
-             </item>
-             <item row="2" column="1">
-              <widget class="QPushButton" name="btn_luosiROI_color">
-               <property name="maximumSize">
-                <size>
-                 <width>60</width>
-                 <height>22</height>
-                </size>
-               </property>
-               <property name="text">
-                <string/>
-               </property>
-              </widget>
-             </item>
-             <item row="2" column="2">
-              <widget class="QLabel" name="label_luosiROI_opacity">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-    padding: 5px;
-}</string>
-               </property>
-               <property name="text">
-                <string>透明度:</string>
-               </property>
-              </widget>
-             </item>
-             <item row="2" column="3">
-              <widget class="QDoubleSpinBox" name="spinBox_luosiROI_opacity">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="maximum">
-                <double>1.000000000000000</double>
-               </property>
-               <property name="singleStep">
-                <double>0.010000000000000</double>
-               </property>
-               <property name="value">
-                <double>0.500000000000000</double>
-               </property>
-              </widget>
-             </item>
-             <item row="3" column="0">
-              <widget class="QLabel" name="label_luosiROI_lineWidth">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-    padding: 5px;
-}</string>
-               </property>
-               <property name="text">
-                <string>线宽:</string>
-               </property>
-              </widget>
-             </item>
-             <item row="3" column="1">
-              <widget class="QSpinBox" name="spinBox_luosiROI_lineWidth">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="minimum">
-                <number>-1</number>
-               </property>
-               <property name="maximum">
-                <number>100</number>
-               </property>
-               <property name="value">
-                <number>5</number>
-               </property>
-              </widget>
-             </item>
-             <item row="4" column="0">
-              <widget class="QLabel" name="label_luosiROI_targetNum">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-    padding: 5px;
-}</string>
-               </property>
-               <property name="text">
-                <string>达标数量:</string>
-               </property>
-              </widget>
-             </item>
-             <item row="4" column="1">
-              <widget class="QSpinBox" name="spinBox_luosiROI_targetNum">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="maximum">
-                <number>9999</number>
-               </property>
-              </widget>
-             </item>
-             <item row="4" column="2" colspan="2">
-              <widget class="QCheckBox" name="cb_luosiROI_lockReached">
-               <property name="font">
-                <font>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="text">
-                <string>达标后锁定该ROI</string>
-               </property>
-              </widget>
-             </item>
-            </layout>
-           </item>
-          </layout>
-         </widget>
-         <widget class="QGroupBox" name="groupBox_actionControl">
-          <property name="geometry">
-           <rect>
-            <x>30</x>
-            <y>2223</y>
-            <width>471</width>
-            <height>346</height>
-           </rect>
-          </property>
-          <property name="title">
-           <string>动作检测控制</string>
-          </property>
-          <layout class="QVBoxLayout" name="verticalLayout_actionControl">
-           <item>
-            <widget class="QCheckBox" name="cb_lockActionControl">
-             <property name="font">
-              <font>
-               <family>Arial</family>
-               <pointsize>12</pointsize>
-               <weight>75</weight>
-               <bold>true</bold>
-              </font>
-             </property>
-             <property name="text">
-              <string>锁定所有参数</string>
-             </property>
-            </widget>
-           </item>
-           <item>
-            <layout class="QHBoxLayout" name="horizontalLayout_actionTop">
-             <item>
-              <widget class="QCheckBox" name="checkBox_enableAction">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>12</pointsize>
-                </font>
-               </property>
-               <property name="text">
-                <string>启用动作检测</string>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QCheckBox" name="checkBox_includeActionInResult">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>12</pointsize>
-                </font>
-               </property>
-               <property name="text">
-                <string>计入结果判定</string>
-               </property>
-              </widget>
-             </item>
-            </layout>
-           </item>
-           <item>
-            <layout class="QHBoxLayout" name="horizontalLayout_actionContent">
-             <item>
-              <layout class="QVBoxLayout" name="verticalLayout_actionItems">
+             <widget class="QGroupBox" name="groupBox_cameraSetting">
+              <property name="geometry">
+               <rect>
+                <x>30</x>
+                <y>20</y>
+                <width>471</width>
+                <height>350</height>
+               </rect>
+              </property>
+              <property name="title">
+               <string>相机设置</string>
+              </property>
+              <layout class="QVBoxLayout" name="verticalLayout_cameraSetting">
                <item>
-                <widget class="QCheckBox" name="checkBox_action1">
-                 <property name="font">
-                  <font>
-                   <family>Arial</family>
-                  </font>
-                 </property>
-                 <property name="text">
-                  <string>左上螺丝</string>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <widget class="QCheckBox" name="checkBox_action2">
-                 <property name="font">
-                  <font>
-                   <family>Arial</family>
-                  </font>
-                 </property>
-                 <property name="text">
-                  <string>右上螺丝</string>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <widget class="QCheckBox" name="checkBox_action3">
-                 <property name="font">
-                  <font>
-                   <family>Arial</family>
-                  </font>
-                 </property>
-                 <property name="text">
-                  <string>左下螺丝</string>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <widget class="QCheckBox" name="checkBox_action4">
-                 <property name="font">
-                  <font>
-                   <family>Arial</family>
-                  </font>
-                 </property>
-                 <property name="text">
-                  <string>右下螺丝</string>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <widget class="QCheckBox" name="checkBox_action5">
-                 <property name="font">
-                  <font>
-                   <family>Arial</family>
-                  </font>
-                 </property>
-                 <property name="text">
-                  <string>放齿轮</string>
-                 </property>
-                </widget>
-               </item>
-              </layout>
-             </item>
-             <item>
-              <widget class="Line" name="line_2">
-               <property name="orientation">
-                <enum>Qt::Vertical</enum>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <layout class="QVBoxLayout" name="verticalLayout_order">
-               <item>
-                <widget class="QCheckBox" name="checkBox_enableOrder">
+                <widget class="QCheckBox" name="cb_lockCameraSetting">
                  <property name="font">
                   <font>
                    <family>Arial</family>
                    <pointsize>12</pointsize>
+                   <weight>75</weight>
+                   <bold>true</bold>
                   </font>
                  </property>
                  <property name="text">
-                  <string>启用顺序检测</string>
+                  <string>锁定所有参数</string>
                  </property>
                 </widget>
                </item>
                <item>
-                <layout class="QHBoxLayout" name="horizontalLayout_order">
+                <widget class="QListWidget" name="listWidget_camera"/>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="horizontalLayout_cameraBtns">
                  <item>
-                  <widget class="QListWidget" name="listWidget_order">
-                   <property name="dragDropMode">
-                    <enum>QAbstractItemView::InternalMove</enum>
+                  <widget class="QPushButton" name="btn_addCamera">
+                   <property name="styleSheet">
+                    <string notr="true">QPushButton {
+    background-color: #2e7d32;
+}
+
+QPushButton:hover {
+    background-color: #388e3c;
+}
+
+QPushButton:pressed {
+    background-color: #1b5e20;
+}</string>
+                   </property>
+                   <property name="text">
+                    <string>添加</string>
                    </property>
                   </widget>
                  </item>
                  <item>
-                  <layout class="QVBoxLayout" name="verticalLayout_orderButtons">
-                   <item>
-                    <widget class="QPushButton" name="btn_addToOrder">
-                     <property name="font">
-                      <font>
-                       <family>Arial</family>
-                       <weight>75</weight>
-                       <bold>true</bold>
-                      </font>
-                     </property>
-                     <property name="styleSheet">
-                      <string notr="true">QPushButton {
-    background-color: #2e7d32;
-}
-
-QPushButton:hover {
-    background-color: #388e3c;
-}
-
-QPushButton:pressed {
-    background-color: #1b5e20;
-}</string>
-                     </property>
-                     <property name="text">
-                      <string>添加选中</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item>
-                    <widget class="QPushButton" name="btn_removeFromOrder">
-                     <property name="font">
-                      <font>
-                       <family>Arial</family>
-                       <weight>75</weight>
-                       <bold>true</bold>
-                      </font>
-                     </property>
-                     <property name="styleSheet">
-                      <string notr="true">QPushButton {
-    background-color: #c62828;
-}
-
-QPushButton:hover {
-    background-color: #d32f2f;
-}
-
-QPushButton:pressed {
-    background-color: #b71c1c;
-}</string>
-                     </property>
-                     <property name="text">
-                      <string>移除选中</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item>
-                    <widget class="QPushButton" name="btn_clearOrder">
-                     <property name="font">
-                      <font>
-                       <family>Arial</family>
-                       <weight>75</weight>
-                       <bold>true</bold>
-                      </font>
-                     </property>
-                     <property name="styleSheet">
-                      <string notr="true">QPushButton {
-    background-color: #424242;
-}
-
-QPushButton:hover {
-    background-color: #616161;
-}
-
-QPushButton:pressed {
-    background-color: #212121;
-}</string>
-                     </property>
-                     <property name="text">
-                      <string>清空</string>
-                     </property>
-                    </widget>
-                   </item>
-                  </layout>
-                 </item>
-                </layout>
-               </item>
-              </layout>
-             </item>
-            </layout>
-           </item>
-           <item>
-            <widget class="QLabel" name="label_orderHint">
-             <property name="font">
-              <font>
-               <family>Arial</family>
-               <pointsize>10</pointsize>
-              </font>
-             </property>
-             <property name="styleSheet">
-              <string notr="true">QLabel {
-    color: #888888;
-}</string>
-             </property>
-             <property name="text">
-              <string>提示：勾选需要检测的动作 → 点击&quot;添加选中&quot; → 拖拽调整顺序</string>
-             </property>
-            </widget>
-           </item>
-          </layout>
-         </widget>
-         <widget class="QGroupBox" name="groupBox_modelSetting">
-          <property name="geometry">
-           <rect>
-            <x>30</x>
-            <y>390</y>
-            <width>471</width>
-            <height>151</height>
-           </rect>
-          </property>
-          <property name="title">
-           <string>模型设置</string>
-          </property>
-          <layout class="QVBoxLayout" name="verticalLayout_model">
-           <item>
-            <widget class="QCheckBox" name="cb_lockModelSetting">
-             <property name="font">
-              <font>
-               <family>Arial</family>
-               <pointsize>12</pointsize>
-               <weight>75</weight>
-               <bold>true</bold>
-              </font>
-             </property>
-             <property name="text">
-              <string>锁定所有参数</string>
-             </property>
-            </widget>
-           </item>
-           <item>
-            <layout class="QGridLayout" name="gridLayout_model">
-             <item row="0" column="0">
-              <widget class="QLabel" name="label_prob_threshold">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-    padding: 5px;
-}</string>
-               </property>
-               <property name="text">
-                <string>置信度阈值:</string>
-               </property>
-              </widget>
-             </item>
-             <item row="0" column="1">
-              <widget class="QSlider" name="slider_prob_threshold">
-               <property name="maximum">
-                <number>100</number>
-               </property>
-               <property name="value">
-                <number>25</number>
-               </property>
-               <property name="orientation">
-                <enum>Qt::Horizontal</enum>
-               </property>
-              </widget>
-             </item>
-             <item row="0" column="2">
-              <widget class="QLabel" name="label_prob_threshold_display">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                 <weight>75</weight>
-                 <bold>true</bold>
-                </font>
-               </property>
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-    color: #00ff00;
-    background-color: #1e1e1e;
-    border: 1px solid #555;
-    border-radius: 5px;
-    padding: 5px;
-    min-width: 70px;
-}
-
-QLabel:disabled {
-    color: #888888;
-    background-color: #2d2d2d;
-}</string>
-               </property>
-               <property name="text">
-                <string>0.25</string>
-               </property>
-               <property name="alignment">
-                <set>Qt::AlignCenter</set>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="0">
-              <widget class="QLabel" name="label_modelSwitch">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-    padding: 5px;
-}</string>
-               </property>
-               <property name="text">
-                <string>模型切换:</string>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="1" colspan="2">
-              <widget class="QComboBox" name="cb_modelSwitch">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-              </widget>
-             </item>
-            </layout>
-           </item>
-          </layout>
-         </widget>
-         <widget class="QGroupBox" name="groupBox_numberSettings">
-          <property name="geometry">
-           <rect>
-            <x>30</x>
-            <y>561</y>
-            <width>471</width>
-            <height>151</height>
-           </rect>
-          </property>
-          <property name="title">
-           <string>数量设置</string>
-          </property>
-          <layout class="QGridLayout" name="gridLayout_number">
-           <item row="0" column="0" colspan="3">
-            <widget class="QCheckBox" name="cb_lockNumberSettings">
-             <property name="font">
-              <font>
-               <family>Arial</family>
-               <pointsize>12</pointsize>
-               <weight>75</weight>
-               <bold>true</bold>
-              </font>
-             </property>
-             <property name="text">
-              <string>锁定所有参数</string>
-             </property>
-            </widget>
-           </item>
-           <item row="1" column="0">
-            <widget class="QLabel" name="label_chilunStdNum">
-             <property name="font">
-              <font>
-               <family>Arial</family>
-               <pointsize>14</pointsize>
-              </font>
-             </property>
-             <property name="text">
-              <string>齿轮标准数:</string>
-             </property>
-            </widget>
-           </item>
-           <item row="1" column="1">
-            <widget class="QSpinBox" name="spinBox_chilunNum">
-             <property name="font">
-              <font>
-               <family>Arial</family>
-               <pointsize>14</pointsize>
-              </font>
-             </property>
-             <property name="maximum">
-              <number>99</number>
-             </property>
-             <property name="value">
-              <number>1</number>
-             </property>
-            </widget>
-           </item>
-           <item row="1" column="2">
-            <widget class="QCheckBox" name="cb_chilunLock">
-             <property name="font">
-              <font>
-               <family>Arial</family>
-               <pointsize>14</pointsize>
-              </font>
-             </property>
-             <property name="text">
-              <string>达标锁定</string>
-             </property>
-            </widget>
-           </item>
-           <item row="2" column="0">
-            <widget class="QLabel" name="label_luosiStdNum">
-             <property name="font">
-              <font>
-               <family>Arial</family>
-               <pointsize>14</pointsize>
-              </font>
-             </property>
-             <property name="text">
-              <string>螺丝标准数:</string>
-             </property>
-            </widget>
-           </item>
-           <item row="2" column="1">
-            <widget class="QSpinBox" name="spinBox_luosiNum">
-             <property name="font">
-              <font>
-               <family>Arial</family>
-               <pointsize>14</pointsize>
-              </font>
-             </property>
-             <property name="maximum">
-              <number>99</number>
-             </property>
-             <property name="value">
-              <number>4</number>
-             </property>
-            </widget>
-           </item>
-           <item row="2" column="2">
-            <widget class="QCheckBox" name="cb_luosiLock">
-             <property name="font">
-              <font>
-               <family>Arial</family>
-               <pointsize>14</pointsize>
-              </font>
-             </property>
-             <property name="text">
-              <string>达标锁定</string>
-             </property>
-            </widget>
-           </item>
-          </layout>
-         </widget>
-         <widget class="QGroupBox" name="groupBox_saveSettings">
-          <property name="geometry">
-           <rect>
-            <x>30</x>
-            <y>2589</y>
-            <width>471</width>
-            <height>227</height>
-           </rect>
-          </property>
-          <property name="title">
-           <string>保存设置</string>
-          </property>
-          <layout class="QVBoxLayout" name="verticalLayout_saveSettings">
-           <item>
-            <widget class="QCheckBox" name="cb_lockSaveSettings">
-             <property name="font">
-              <font>
-               <family>Arial</family>
-               <pointsize>12</pointsize>
-               <weight>75</weight>
-               <bold>true</bold>
-              </font>
-             </property>
-             <property name="text">
-              <string>锁定所有参数</string>
-             </property>
-            </widget>
-           </item>
-           <item>
-            <layout class="QGridLayout" name="gridLayout_saveSettings">
-             <item row="0" column="0">
-              <widget class="QCheckBox" name="checkBox_recordVideo">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="text">
-                <string>录制视频</string>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="0">
-              <widget class="QCheckBox" name="checkBox_saveErrorVideo">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="text">
-                <string>保存错误视频</string>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="1">
-              <widget class="QCheckBox" name="checkBox_forceSaveVideo">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="text">
-                <string>强制保存视频</string>
-               </property>
-              </widget>
-             </item>
-             <item row="2" column="0">
-              <widget class="QCheckBox" name="checkBox_saveErrorLog">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="text">
-                <string>保存错误日志</string>
-               </property>
-              </widget>
-             </item>
-             <item row="3" column="0">
-              <widget class="QLabel" name="label_dayStart">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-    padding: 5px;
-}</string>
-               </property>
-               <property name="text">
-                <string>当日起始时间:</string>
-               </property>
-              </widget>
-             </item>
-             <item row="3" column="1">
-              <widget class="QTimeEdit" name="timeEdit_dayStart">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="displayFormat">
-                <string>HH:mm</string>
-               </property>
-              </widget>
-             </item>
-            </layout>
-           </item>
-          </layout>
-         </widget>
-         <widget class="QGroupBox" name="groupBox_scaleImage">
-          <property name="geometry">
-           <rect>
-            <x>30</x>
-            <y>732</y>
-            <width>471</width>
-            <height>221</height>
-           </rect>
-          </property>
-          <property name="title">
-           <string>图像缩放</string>
-          </property>
-          <layout class="QVBoxLayout" name="verticalLayout_scaleImage">
-           <item>
-            <widget class="QCheckBox" name="cb_lockScaleImage">
-             <property name="font">
-              <font>
-               <family>Arial</family>
-               <pointsize>12</pointsize>
-               <weight>75</weight>
-               <bold>true</bold>
-              </font>
-             </property>
-             <property name="text">
-              <string>锁定所有参数</string>
-             </property>
-            </widget>
-           </item>
-           <item>
-            <widget class="QCheckBox" name="cb_enableScale">
-             <property name="font">
-              <font>
-               <family>Arial</family>
-               <pointsize>14</pointsize>
-              </font>
-             </property>
-             <property name="text">
-              <string>启用图像缩放</string>
-             </property>
-            </widget>
-           </item>
-           <item>
-            <layout class="QGridLayout" name="gridLayout_scaleImage">
-             <item row="0" column="0">
-              <widget class="QLabel" name="label_scale_w">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-    padding: 5px;
-}</string>
-               </property>
-               <property name="text">
-                <string>目标宽度:</string>
-               </property>
-              </widget>
-             </item>
-             <item row="0" column="1">
-              <widget class="QSpinBox" name="spinBox_scale_w">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="maximum">
-                <number>2147483647</number>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="0">
-              <widget class="QLabel" name="label_scale_h">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-    padding: 5px;
-}</string>
-               </property>
-               <property name="text">
-                <string>目标高度:</string>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="1">
-              <widget class="QSpinBox" name="spinBox_scale_h">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="maximum">
-                <number>2147483647</number>
-               </property>
-              </widget>
-             </item>
-             <item row="2" column="0">
-              <widget class="QCheckBox" name="cb_keepAspect">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="text">
-                <string>等比例缩放</string>
-               </property>
-              </widget>
-             </item>
-            </layout>
-           </item>
-          </layout>
-         </widget>
-         <widget class="QGroupBox" name="groupBox_timestamp">
-          <property name="geometry">
-           <rect>
-            <x>30</x>
-            <y>973</y>
-            <width>471</width>
-            <height>251</height>
-           </rect>
-          </property>
-          <property name="title">
-           <string>时间戳显示</string>
-          </property>
-          <layout class="QVBoxLayout" name="verticalLayout_timestamp">
-           <item>
-            <widget class="QCheckBox" name="cb_lockTimestamp">
-             <property name="font">
-              <font>
-               <family>Arial</family>
-               <pointsize>12</pointsize>
-               <weight>75</weight>
-               <bold>true</bold>
-              </font>
-             </property>
-             <property name="text">
-              <string>锁定所有参数</string>
-             </property>
-            </widget>
-           </item>
-           <item>
-            <widget class="QCheckBox" name="cb_enableTimestamp">
-             <property name="font">
-              <font>
-               <family>Arial</family>
-               <pointsize>14</pointsize>
-              </font>
-             </property>
-             <property name="text">
-              <string>启用时间戳显示</string>
-             </property>
-            </widget>
-           </item>
-           <item>
-            <layout class="QGridLayout" name="gridLayout_timestamp">
-             <item row="0" column="0">
-              <widget class="QLabel" name="label_timestampFontSize">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-    padding: 5px;
-}</string>
-               </property>
-               <property name="text">
-                <string>字号:</string>
-               </property>
-              </widget>
-             </item>
-             <item row="0" column="1">
-              <widget class="QSpinBox" name="spinBox_timestampFontSize">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="maximum">
-                <number>2147483647</number>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="0">
-              <widget class="QLabel" name="label_timestampColor">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-    padding: 5px;
-}</string>
-               </property>
-               <property name="text">
-                <string>颜色:</string>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="1">
-              <widget class="QPushButton" name="btn_timestampColor">
-               <property name="maximumSize">
-                <size>
-                 <width>60</width>
-                 <height>22</height>
-                </size>
-               </property>
-               <property name="text">
-                <string/>
-               </property>
-              </widget>
-             </item>
-             <item row="2" column="0">
-              <widget class="QLabel" name="label_timestampX">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-    padding: 5px;
-}</string>
-               </property>
-               <property name="text">
-                <string>位置X:</string>
-               </property>
-              </widget>
-             </item>
-             <item row="2" column="1">
-              <widget class="QSpinBox" name="spinBox_timestampX">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="maximum">
-                <number>2147483647</number>
-               </property>
-              </widget>
-             </item>
-             <item row="3" column="0">
-              <widget class="QLabel" name="label_timestampY">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-    padding: 5px;
-}</string>
-               </property>
-               <property name="text">
-                <string>位置Y:</string>
-               </property>
-              </widget>
-             </item>
-             <item row="3" column="1">
-              <widget class="QSpinBox" name="spinBox_timestampY">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>14</pointsize>
-                </font>
-               </property>
-               <property name="maximum">
-                <number>2147483647</number>
-               </property>
-              </widget>
-             </item>
-            </layout>
-           </item>
-          </layout>
-         </widget>
-         <widget class="QGroupBox" name="groupBox_cameraSetting">
-          <property name="geometry">
-           <rect>
-            <x>30</x>
-            <y>20</y>
-            <width>471</width>
-            <height>350</height>
-           </rect>
-          </property>
-          <property name="title">
-           <string>相机设置</string>
-          </property>
-          <layout class="QVBoxLayout" name="verticalLayout_cameraSetting">
-           <item>
-            <widget class="QCheckBox" name="cb_lockCameraSetting">
-             <property name="font">
-              <font>
-               <family>Arial</family>
-               <pointsize>12</pointsize>
-               <weight>75</weight>
-               <bold>true</bold>
-              </font>
-             </property>
-             <property name="text">
-              <string>锁定所有参数</string>
-             </property>
-            </widget>
-           </item>
-           <item>
-            <widget class="QListWidget" name="listWidget_camera"/>
-           </item>
-           <item>
-            <layout class="QHBoxLayout" name="horizontalLayout_cameraBtns">
-             <item>
-              <widget class="QPushButton" name="btn_addCamera">
-               <property name="styleSheet">
-                <string notr="true">QPushButton {
-    background-color: #2e7d32;
-}
-
-QPushButton:hover {
-    background-color: #388e3c;
-}
-
-QPushButton:pressed {
-    background-color: #1b5e20;
-}</string>
-               </property>
-               <property name="text">
-                <string>添加</string>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QPushButton" name="btn_copyCamera">
-               <property name="styleSheet">
-                <string notr="true">QPushButton {
+                  <widget class="QPushButton" name="btn_copyCamera">
+                   <property name="styleSheet">
+                    <string notr="true">QPushButton {
     background-color: #1976d2;
 }
 
@@ -2913,16 +1234,16 @@ QPushButton:hover {
 QPushButton:pressed {
     background-color: #0d47a1;
 }</string>
-               </property>
-               <property name="text">
-                <string>复制</string>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QPushButton" name="btn_removeCamera">
-               <property name="styleSheet">
-                <string notr="true">QPushButton {
+                   </property>
+                   <property name="text">
+                    <string>复制</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QPushButton" name="btn_removeCamera">
+                   <property name="styleSheet">
+                    <string notr="true">QPushButton {
     background-color: #c62828;
 }
 
@@ -2933,16 +1254,16 @@ QPushButton:hover {
 QPushButton:pressed {
     background-color: #b71c1c;
 }</string>
-               </property>
-               <property name="text">
-                <string>删除</string>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QPushButton" name="btn_setActiveCamera">
-               <property name="styleSheet">
-                <string notr="true">QPushButton {
+                   </property>
+                   <property name="text">
+                    <string>删除</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QPushButton" name="btn_setActiveCamera">
+                   <property name="styleSheet">
+                    <string notr="true">QPushButton {
     background-color: #ef6c00;
 }
 
@@ -2953,316 +1274,2112 @@ QPushButton:hover {
 QPushButton:pressed {
     background-color: #e65100;
 }</string>
-               </property>
-               <property name="text">
-                <string>设为当前</string>
-               </property>
-              </widget>
-             </item>
-            </layout>
-           </item>
-           <item>
-            <layout class="QGridLayout" name="gridLayout_cameraEdit">
-             <item row="0" column="0">
-              <widget class="QLabel" name="label_cameraName">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>12</pointsize>
-                </font>
-               </property>
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-    padding: 5px;
-}</string>
-               </property>
-               <property name="text">
-                <string>名称:</string>
-               </property>
-              </widget>
-             </item>
-             <item row="0" column="1">
-              <widget class="QLineEdit" name="lineEdit_cameraName">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>12</pointsize>
-                </font>
-               </property>
-              </widget>
-             </item>
-             <item row="0" column="2">
-              <widget class="QLabel" name="label_cameraMode">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>12</pointsize>
-                </font>
-               </property>
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-    padding: 5px;
-}</string>
-               </property>
-               <property name="text">
-                <string>模式:</string>
-               </property>
-              </widget>
-             </item>
-             <item row="0" column="3">
-              <widget class="QComboBox" name="cb_cameraMode">
-               <property name="font">
-                <font>
-                 <family>Arial</family>
-                 <pointsize>12</pointsize>
-                </font>
-               </property>
-               <item>
-                <property name="text">
-                 <string>本地视频</string>
-                </property>
+                   </property>
+                   <property name="text">
+                    <string>设为当前</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
                </item>
                <item>
-                <property name="text">
-                 <string>海康监控</string>
-                </property>
-               </item>
-               <item>
-                <property name="text">
-                 <string>海康工业相机</string>
-                </property>
-               </item>
-              </widget>
-             </item>
-            </layout>
-           </item>
-           <item>
-            <widget class="QStackedWidget" name="stackedWidget_camera">
-             <property name="currentIndex">
-              <number>0</number>
-             </property>
-             <widget class="QWidget" name="widget_local">
-              <layout class="QGridLayout" name="gridLayout_local">
-               <item row="0" column="0">
-                <widget class="QLabel" name="label_cameraVideoPath">
-                 <property name="font">
-                  <font>
-                   <family>Arial</family>
-                   <pointsize>12</pointsize>
-                  </font>
-                 </property>
-                 <property name="styleSheet">
-                  <string notr="true">QLabel {
+                <layout class="QGridLayout" name="gridLayout_cameraEdit">
+                 <item row="0" column="0">
+                  <widget class="QLabel" name="label_cameraName">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>12</pointsize>
+                    </font>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QLabel {
     padding: 5px;
 }</string>
-                 </property>
-                 <property name="text">
-                  <string>视频路径:</string>
-                 </property>
-                </widget>
+                   </property>
+                   <property name="text">
+                    <string>名称:</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="0" column="1">
+                  <widget class="QLineEdit" name="lineEdit_cameraName">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>12</pointsize>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="0" column="2">
+                  <widget class="QLabel" name="label_cameraMode">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>12</pointsize>
+                    </font>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                   </property>
+                   <property name="text">
+                    <string>模式:</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="0" column="3">
+                  <widget class="QComboBox" name="cb_cameraMode">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>12</pointsize>
+                    </font>
+                   </property>
+                   <item>
+                    <property name="text">
+                     <string>本地视频</string>
+                    </property>
+                   </item>
+                   <item>
+                    <property name="text">
+                     <string>海康监控</string>
+                    </property>
+                   </item>
+                   <item>
+                    <property name="text">
+                     <string>海康工业相机</string>
+                    </property>
+                   </item>
+                  </widget>
+                 </item>
+                </layout>
                </item>
-               <item row="0" column="1">
-                <widget class="QLineEdit" name="lineEdit_cameraVideoPath">
-                 <property name="font">
-                  <font>
-                   <family>Arial</family>
-                   <pointsize>12</pointsize>
-                  </font>
+               <item>
+                <widget class="QStackedWidget" name="stackedWidget_camera">
+                 <property name="currentIndex">
+                  <number>0</number>
                  </property>
-                </widget>
-               </item>
-               <item row="0" column="2">
-                <widget class="QPushButton" name="btn_browseVideoPath">
-                 <property name="text">
-                  <string>浏览</string>
-                 </property>
+                 <widget class="QWidget" name="widget_local">
+                  <layout class="QGridLayout" name="gridLayout_local">
+                   <item row="0" column="0">
+                    <widget class="QLabel" name="label_cameraVideoPath">
+                     <property name="font">
+                      <font>
+                       <family>Arial</family>
+                       <pointsize>12</pointsize>
+                      </font>
+                     </property>
+                     <property name="styleSheet">
+                      <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                     </property>
+                     <property name="text">
+                      <string>视频路径:</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="0" column="1">
+                    <widget class="QLineEdit" name="lineEdit_cameraVideoPath">
+                     <property name="font">
+                      <font>
+                       <family>Arial</family>
+                       <pointsize>12</pointsize>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="0" column="2">
+                    <widget class="QPushButton" name="btn_browseVideoPath">
+                     <property name="text">
+                      <string>浏览</string>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </widget>
+                 <widget class="QWidget" name="widget_hcn">
+                  <layout class="QGridLayout" name="gridLayout_hcn">
+                   <item row="0" column="0">
+                    <widget class="QLabel" name="label_cameraIp">
+                     <property name="font">
+                      <font>
+                       <family>Arial</family>
+                       <pointsize>12</pointsize>
+                      </font>
+                     </property>
+                     <property name="styleSheet">
+                      <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                     </property>
+                     <property name="text">
+                      <string>IP:</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="0" column="1">
+                    <widget class="QLineEdit" name="lineEdit_cameraIp">
+                     <property name="font">
+                      <font>
+                       <family>Arial</family>
+                       <pointsize>12</pointsize>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="0" column="2">
+                    <widget class="QLabel" name="label_cameraPort">
+                     <property name="font">
+                      <font>
+                       <family>Arial</family>
+                       <pointsize>12</pointsize>
+                      </font>
+                     </property>
+                     <property name="styleSheet">
+                      <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                     </property>
+                     <property name="text">
+                      <string>端口:</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="0" column="3">
+                    <widget class="QSpinBox" name="spinBox_cameraPort">
+                     <property name="font">
+                      <font>
+                       <family>Arial</family>
+                       <pointsize>12</pointsize>
+                      </font>
+                     </property>
+                     <property name="maximum">
+                      <number>2147483647</number>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="1" column="0">
+                    <widget class="QLabel" name="label_cameraUsername">
+                     <property name="font">
+                      <font>
+                       <family>Arial</family>
+                       <pointsize>12</pointsize>
+                      </font>
+                     </property>
+                     <property name="styleSheet">
+                      <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                     </property>
+                     <property name="text">
+                      <string>用户名:</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="1" column="1">
+                    <widget class="QLineEdit" name="lineEdit_cameraUsername">
+                     <property name="font">
+                      <font>
+                       <family>Arial</family>
+                       <pointsize>12</pointsize>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="1" column="2">
+                    <widget class="QLabel" name="label_cameraPassword">
+                     <property name="font">
+                      <font>
+                       <family>Arial</family>
+                       <pointsize>12</pointsize>
+                      </font>
+                     </property>
+                     <property name="styleSheet">
+                      <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                     </property>
+                     <property name="text">
+                      <string>密码:</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="1" column="3">
+                    <widget class="QLineEdit" name="lineEdit_cameraPassword">
+                     <property name="font">
+                      <font>
+                       <family>Arial</family>
+                       <pointsize>12</pointsize>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </widget>
+                 <widget class="QWidget" name="widget_mvcc">
+                  <layout class="QGridLayout" name="gridLayout_mvcc">
+                   <item row="0" column="0">
+                    <widget class="QLabel" name="label_mvccSerialNumber">
+                     <property name="font">
+                      <font>
+                       <family>Arial</family>
+                       <pointsize>12</pointsize>
+                      </font>
+                     </property>
+                     <property name="styleSheet">
+                      <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                     </property>
+                     <property name="text">
+                      <string>序列号:</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="0" column="1">
+                    <widget class="QLineEdit" name="lineEdit_mvccSerialNumber">
+                     <property name="font">
+                      <font>
+                       <family>Arial</family>
+                       <pointsize>12</pointsize>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="1" column="0">
+                    <widget class="QLabel" name="label_mvccIp">
+                     <property name="font">
+                      <font>
+                       <family>Arial</family>
+                       <pointsize>12</pointsize>
+                      </font>
+                     </property>
+                     <property name="styleSheet">
+                      <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                     </property>
+                     <property name="text">
+                      <string>IP:</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="1" column="1">
+                    <widget class="QLineEdit" name="lineEdit_mvccIp">
+                     <property name="font">
+                      <font>
+                       <family>Arial</family>
+                       <pointsize>12</pointsize>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </widget>
                 </widget>
                </item>
               </layout>
              </widget>
-             <widget class="QWidget" name="widget_hcn">
-              <layout class="QGridLayout" name="gridLayout_hcn">
-               <item row="0" column="0">
-                <widget class="QLabel" name="label_cameraIp">
+             <widget class="QGroupBox" name="groupBox_modelSetting">
+              <property name="geometry">
+               <rect>
+                <x>30</x>
+                <y>390</y>
+                <width>471</width>
+                <height>151</height>
+               </rect>
+              </property>
+              <property name="title">
+               <string>模型设置</string>
+              </property>
+              <layout class="QVBoxLayout" name="verticalLayout_model">
+               <item>
+                <widget class="QCheckBox" name="cb_lockModelSetting">
                  <property name="font">
                   <font>
                    <family>Arial</family>
                    <pointsize>12</pointsize>
+                   <weight>75</weight>
+                   <bold>true</bold>
                   </font>
-                 </property>
-                 <property name="styleSheet">
-                  <string notr="true">QLabel {
-    padding: 5px;
-}</string>
                  </property>
                  <property name="text">
-                  <string>IP:</string>
+                  <string>锁定所有参数</string>
                  </property>
                 </widget>
                </item>
-               <item row="0" column="1">
-                <widget class="QLineEdit" name="lineEdit_cameraIp">
-                 <property name="font">
-                  <font>
-                   <family>Arial</family>
-                   <pointsize>12</pointsize>
-                  </font>
-                 </property>
-                </widget>
-               </item>
-               <item row="0" column="2">
-                <widget class="QLabel" name="label_cameraPort">
-                 <property name="font">
-                  <font>
-                   <family>Arial</family>
-                   <pointsize>12</pointsize>
-                  </font>
-                 </property>
-                 <property name="styleSheet">
-                  <string notr="true">QLabel {
+               <item>
+                <layout class="QGridLayout" name="gridLayout_model">
+                 <item row="0" column="0">
+                  <widget class="QLabel" name="label_prob_threshold">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QLabel {
     padding: 5px;
 }</string>
-                 </property>
-                 <property name="text">
-                  <string>端口:</string>
-                 </property>
-                </widget>
+                   </property>
+                   <property name="text">
+                    <string>置信度阈值:</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="0" column="1">
+                  <widget class="QSlider" name="slider_prob_threshold">
+                   <property name="maximum">
+                    <number>100</number>
+                   </property>
+                   <property name="value">
+                    <number>25</number>
+                   </property>
+                   <property name="orientation">
+                    <enum>Qt::Horizontal</enum>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="0" column="2">
+                  <widget class="QLabel" name="label_prob_threshold_display">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                     <weight>75</weight>
+                     <bold>true</bold>
+                    </font>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QLabel {
+    color: #00ff00;
+    background-color: #1e1e1e;
+    border: 1px solid #555;
+    border-radius: 5px;
+    padding: 5px;
+    min-width: 70px;
+}
+
+QLabel:disabled {
+    color: #888888;
+    background-color: #2d2d2d;
+}</string>
+                   </property>
+                   <property name="text">
+                    <string>0.25</string>
+                   </property>
+                   <property name="alignment">
+                    <set>Qt::AlignCenter</set>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="0">
+                  <widget class="QLabel" name="label_modelSwitch">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                   </property>
+                   <property name="text">
+                    <string>模型切换:</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="1" colspan="2">
+                  <widget class="QComboBox" name="cb_modelSwitch">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
                </item>
-               <item row="0" column="3">
-                <widget class="QSpinBox" name="spinBox_cameraPort">
+              </layout>
+             </widget>
+             <widget class="QGroupBox" name="groupBox_numberSettings">
+              <property name="geometry">
+               <rect>
+                <x>30</x>
+                <y>561</y>
+                <width>471</width>
+                <height>151</height>
+               </rect>
+              </property>
+              <property name="title">
+               <string>数量设置</string>
+              </property>
+              <layout class="QGridLayout" name="gridLayout_number">
+               <item row="0" column="0" colspan="3">
+                <widget class="QCheckBox" name="cb_lockNumberSettings">
                  <property name="font">
                   <font>
                    <family>Arial</family>
                    <pointsize>12</pointsize>
+                   <weight>75</weight>
+                   <bold>true</bold>
                   </font>
                  </property>
-                 <property name="maximum">
-                  <number>2147483647</number>
+                 <property name="text">
+                  <string>锁定所有参数</string>
                  </property>
                 </widget>
                </item>
                <item row="1" column="0">
-                <widget class="QLabel" name="label_cameraUsername">
+                <widget class="QLabel" name="label_chilunStdNum">
                  <property name="font">
                   <font>
                    <family>Arial</family>
-                   <pointsize>12</pointsize>
+                   <pointsize>14</pointsize>
                   </font>
                  </property>
-                 <property name="styleSheet">
-                  <string notr="true">QLabel {
-    padding: 5px;
-}</string>
-                 </property>
                  <property name="text">
-                  <string>用户名:</string>
+                  <string>齿轮标准数:</string>
                  </property>
                 </widget>
                </item>
                <item row="1" column="1">
-                <widget class="QLineEdit" name="lineEdit_cameraUsername">
+                <widget class="QSpinBox" name="spinBox_chilunNum">
                  <property name="font">
                   <font>
                    <family>Arial</family>
-                   <pointsize>12</pointsize>
+                   <pointsize>14</pointsize>
                   </font>
+                 </property>
+                 <property name="maximum">
+                  <number>99</number>
+                 </property>
+                 <property name="value">
+                  <number>1</number>
                  </property>
                 </widget>
                </item>
                <item row="1" column="2">
-                <widget class="QLabel" name="label_cameraPassword">
+                <widget class="QCheckBox" name="cb_chilunLock">
                  <property name="font">
                   <font>
                    <family>Arial</family>
-                   <pointsize>12</pointsize>
+                   <pointsize>14</pointsize>
                   </font>
-                 </property>
-                 <property name="styleSheet">
-                  <string notr="true">QLabel {
-    padding: 5px;
-}</string>
                  </property>
                  <property name="text">
-                  <string>密码:</string>
+                  <string>达标锁定</string>
                  </property>
                 </widget>
                </item>
-               <item row="1" column="3">
-                <widget class="QLineEdit" name="lineEdit_cameraPassword">
+               <item row="2" column="0">
+                <widget class="QLabel" name="label_luosiStdNum">
                  <property name="font">
                   <font>
                    <family>Arial</family>
-                   <pointsize>12</pointsize>
+                   <pointsize>14</pointsize>
                   </font>
-                 </property>
-                </widget>
-               </item>
-              </layout>
-             </widget>
-             <widget class="QWidget" name="widget_mvcc">
-              <layout class="QGridLayout" name="gridLayout_mvcc">
-               <item row="0" column="0">
-                <widget class="QLabel" name="label_mvccSerialNumber">
-                 <property name="font">
-                  <font>
-                   <family>Arial</family>
-                   <pointsize>12</pointsize>
-                  </font>
-                 </property>
-                 <property name="styleSheet">
-                  <string notr="true">QLabel {
-    padding: 5px;
-}</string>
                  </property>
                  <property name="text">
-                  <string>序列号:</string>
+                  <string>螺丝标准数:</string>
                  </property>
                 </widget>
                </item>
-               <item row="0" column="1">
-                <widget class="QLineEdit" name="lineEdit_mvccSerialNumber">
+               <item row="2" column="1">
+                <widget class="QSpinBox" name="spinBox_luosiNum">
                  <property name="font">
                   <font>
                    <family>Arial</family>
-                   <pointsize>12</pointsize>
+                   <pointsize>14</pointsize>
                   </font>
+                 </property>
+                 <property name="maximum">
+                  <number>99</number>
+                 </property>
+                 <property name="value">
+                  <number>4</number>
                  </property>
                 </widget>
                </item>
-               <item row="1" column="0">
-                <widget class="QLabel" name="label_mvccIp">
+               <item row="2" column="2">
+                <widget class="QCheckBox" name="cb_luosiLock">
                  <property name="font">
                   <font>
                    <family>Arial</family>
-                   <pointsize>12</pointsize>
+                   <pointsize>14</pointsize>
                   </font>
-                 </property>
-                 <property name="styleSheet">
-                  <string notr="true">QLabel {
-    padding: 5px;
-}</string>
                  </property>
                  <property name="text">
-                  <string>IP:</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="1" column="1">
-                <widget class="QLineEdit" name="lineEdit_mvccIp">
-                 <property name="font">
-                  <font>
-                   <family>Arial</family>
-                   <pointsize>12</pointsize>
-                  </font>
+                  <string>达标锁定</string>
                  </property>
                 </widget>
                </item>
               </layout>
              </widget>
             </widget>
-           </item>
-          </layout>
-         </widget>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+        <widget class="QWidget" name="tab_image">
+         <attribute name="title">
+          <string>图像处理</string>
+         </attribute>
+         <layout class="QVBoxLayout" name="vl_image">
+          <item>
+           <widget class="QScrollArea" name="scrollArea_image">
+            <property name="horizontalScrollBarPolicy">
+             <enum>Qt::ScrollBarAlwaysOff</enum>
+            </property>
+            <property name="widgetResizable">
+             <bool>false</bool>
+            </property>
+            <widget class="QWidget" name="scrollContents_image">
+             <property name="geometry">
+              <rect>
+               <x>0</x>
+               <y>0</y>
+               <width>575</width>
+               <height>532</height>
+              </rect>
+             </property>
+             <widget class="QGroupBox" name="groupBox_scaleImage">
+              <property name="geometry">
+               <rect>
+                <x>30</x>
+                <y>20</y>
+                <width>471</width>
+                <height>221</height>
+               </rect>
+              </property>
+              <property name="title">
+               <string>图像缩放</string>
+              </property>
+              <layout class="QVBoxLayout" name="verticalLayout_scaleImage">
+               <item>
+                <widget class="QCheckBox" name="cb_lockScaleImage">
+                 <property name="font">
+                  <font>
+                   <family>Arial</family>
+                   <pointsize>12</pointsize>
+                   <weight>75</weight>
+                   <bold>true</bold>
+                  </font>
+                 </property>
+                 <property name="text">
+                  <string>锁定所有参数</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QCheckBox" name="cb_enableScale">
+                 <property name="font">
+                  <font>
+                   <family>Arial</family>
+                   <pointsize>14</pointsize>
+                  </font>
+                 </property>
+                 <property name="text">
+                  <string>启用图像缩放</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QGridLayout" name="gridLayout_scaleImage">
+                 <item row="0" column="0">
+                  <widget class="QLabel" name="label_scale_w">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                   </property>
+                   <property name="text">
+                    <string>目标宽度:</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="0" column="1">
+                  <widget class="QSpinBox" name="spinBox_scale_w">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="maximum">
+                    <number>2147483647</number>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="0">
+                  <widget class="QLabel" name="label_scale_h">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                   </property>
+                   <property name="text">
+                    <string>目标高度:</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="1">
+                  <widget class="QSpinBox" name="spinBox_scale_h">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="maximum">
+                    <number>2147483647</number>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="2" column="0">
+                  <widget class="QCheckBox" name="cb_keepAspect">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="text">
+                    <string>等比例缩放</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+              </layout>
+             </widget>
+             <widget class="QGroupBox" name="groupBox_timestamp">
+              <property name="geometry">
+               <rect>
+                <x>30</x>
+                <y>261</y>
+                <width>471</width>
+                <height>251</height>
+               </rect>
+              </property>
+              <property name="title">
+               <string>时间戳显示</string>
+              </property>
+              <layout class="QVBoxLayout" name="verticalLayout_timestamp">
+               <item>
+                <widget class="QCheckBox" name="cb_lockTimestamp">
+                 <property name="font">
+                  <font>
+                   <family>Arial</family>
+                   <pointsize>12</pointsize>
+                   <weight>75</weight>
+                   <bold>true</bold>
+                  </font>
+                 </property>
+                 <property name="text">
+                  <string>锁定所有参数</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QCheckBox" name="cb_enableTimestamp">
+                 <property name="font">
+                  <font>
+                   <family>Arial</family>
+                   <pointsize>14</pointsize>
+                  </font>
+                 </property>
+                 <property name="text">
+                  <string>启用时间戳显示</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QGridLayout" name="gridLayout_timestamp">
+                 <item row="0" column="0">
+                  <widget class="QLabel" name="label_timestampFontSize">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                   </property>
+                   <property name="text">
+                    <string>字号:</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="0" column="1">
+                  <widget class="QSpinBox" name="spinBox_timestampFontSize">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="maximum">
+                    <number>2147483647</number>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="0">
+                  <widget class="QLabel" name="label_timestampColor">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                   </property>
+                   <property name="text">
+                    <string>颜色:</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="1">
+                  <widget class="QPushButton" name="btn_timestampColor">
+                   <property name="maximumSize">
+                    <size>
+                     <width>60</width>
+                     <height>22</height>
+                    </size>
+                   </property>
+                   <property name="text">
+                    <string/>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="2" column="0">
+                  <widget class="QLabel" name="label_timestampX">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                   </property>
+                   <property name="text">
+                    <string>位置X:</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="2" column="1">
+                  <widget class="QSpinBox" name="spinBox_timestampX">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="maximum">
+                    <number>2147483647</number>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="3" column="0">
+                  <widget class="QLabel" name="label_timestampY">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                   </property>
+                   <property name="text">
+                    <string>位置Y:</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="3" column="1">
+                  <widget class="QSpinBox" name="spinBox_timestampY">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="maximum">
+                    <number>2147483647</number>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+              </layout>
+             </widget>
+            </widget>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+        <widget class="QWidget" name="tab_roi">
+         <attribute name="title">
+          <string>ROI检测</string>
+         </attribute>
+         <layout class="QVBoxLayout" name="vl_roi">
+          <item>
+           <widget class="QScrollArea" name="scrollArea_roi">
+            <property name="horizontalScrollBarPolicy">
+             <enum>Qt::ScrollBarAlwaysOff</enum>
+            </property>
+            <property name="widgetResizable">
+             <bool>false</bool>
+            </property>
+            <widget class="QWidget" name="scrollContents_roi">
+             <property name="geometry">
+              <rect>
+               <x>0</x>
+               <y>0</y>
+               <width>575</width>
+               <height>999</height>
+              </rect>
+             </property>
+             <widget class="QGroupBox" name="groupBox_ROI">
+              <property name="geometry">
+               <rect>
+                <x>30</x>
+                <y>20</y>
+                <width>471</width>
+                <height>431</height>
+               </rect>
+              </property>
+              <property name="title">
+               <string>ROI 设置</string>
+              </property>
+              <layout class="QVBoxLayout" name="verticalLayout_roi">
+               <item>
+                <widget class="QCheckBox" name="cb_lockROI">
+                 <property name="font">
+                  <font>
+                   <family>Arial</family>
+                   <pointsize>12</pointsize>
+                   <weight>75</weight>
+                   <bold>true</bold>
+                  </font>
+                 </property>
+                 <property name="text">
+                  <string>锁定所有参数</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QWidget" name="ROIControls" native="true">
+                 <layout class="QVBoxLayout" name="verticalLayout_roiControls">
+                  <item>
+                   <widget class="QCheckBox" name="cb_enableROI">
+                    <property name="font">
+                     <font>
+                      <family>Arial</family>
+                      <pointsize>14</pointsize>
+                     </font>
+                    </property>
+                    <property name="text">
+                     <string>启用 ROI 检测</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <layout class="QGridLayout" name="gridLayout_roi">
+                    <item row="0" column="0">
+                     <widget class="QLabel" name="label_roi_x">
+                      <property name="font">
+                       <font>
+                        <family>Arial</family>
+                        <pointsize>14</pointsize>
+                       </font>
+                      </property>
+                      <property name="styleSheet">
+                       <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                      </property>
+                      <property name="text">
+                       <string>ROI X:</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="0" column="1">
+                     <widget class="QSpinBox" name="spinBox_roi_x">
+                      <property name="font">
+                       <font>
+                        <family>Arial</family>
+                        <pointsize>14</pointsize>
+                       </font>
+                      </property>
+                      <property name="maximum">
+                       <number>2147483647</number>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="1" column="0">
+                     <widget class="QLabel" name="label_roi_y">
+                      <property name="font">
+                       <font>
+                        <family>Arial</family>
+                        <pointsize>14</pointsize>
+                       </font>
+                      </property>
+                      <property name="styleSheet">
+                       <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                      </property>
+                      <property name="text">
+                       <string>ROI Y:</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="1" column="1">
+                     <widget class="QSpinBox" name="spinBox_roi_y">
+                      <property name="font">
+                       <font>
+                        <family>Arial</family>
+                        <pointsize>14</pointsize>
+                       </font>
+                      </property>
+                      <property name="maximum">
+                       <number>2147483647</number>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="2" column="0">
+                     <widget class="QLabel" name="label_roi_w">
+                      <property name="font">
+                       <font>
+                        <family>Arial</family>
+                        <pointsize>14</pointsize>
+                       </font>
+                      </property>
+                      <property name="styleSheet">
+                       <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                      </property>
+                      <property name="text">
+                       <string>ROI W:</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="2" column="1">
+                     <widget class="QSpinBox" name="spinBox_roi_w">
+                      <property name="font">
+                       <font>
+                        <family>Arial</family>
+                        <pointsize>14</pointsize>
+                       </font>
+                      </property>
+                      <property name="maximum">
+                       <number>2147483647</number>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="3" column="0">
+                     <widget class="QLabel" name="label_roi_h">
+                      <property name="font">
+                       <font>
+                        <family>Arial</family>
+                        <pointsize>14</pointsize>
+                       </font>
+                      </property>
+                      <property name="styleSheet">
+                       <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                      </property>
+                      <property name="text">
+                       <string>ROI H:</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="3" column="1">
+                     <widget class="QSpinBox" name="spinBox_roi_h">
+                      <property name="font">
+                       <font>
+                        <family>Arial</family>
+                        <pointsize>14</pointsize>
+                       </font>
+                      </property>
+                      <property name="maximum">
+                       <number>2147483647</number>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item>
+                <widget class="QWidget" name="DisplayControls" native="true">
+                 <layout class="QVBoxLayout" name="verticalLayout_displayControls">
+                  <item>
+                   <widget class="QLabel" name="label_display_settings">
+                    <property name="font">
+                     <font>
+                      <family>Arial</family>
+                      <pointsize>14</pointsize>
+                     </font>
+                    </property>
+                    <property name="text">
+                     <string>显示设置</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <layout class="QGridLayout" name="gridLayout_display">
+                    <item row="0" column="1">
+                     <widget class="QPushButton" name="btn_colorPicker">
+                      <property name="maximumSize">
+                       <size>
+                        <width>60</width>
+                        <height>22</height>
+                       </size>
+                      </property>
+                      <property name="text">
+                       <string/>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="0" column="0">
+                     <widget class="QLabel" name="label_color">
+                      <property name="font">
+                       <font>
+                        <family>Arial</family>
+                        <pointsize>14</pointsize>
+                       </font>
+                      </property>
+                      <property name="styleSheet">
+                       <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                      </property>
+                      <property name="text">
+                       <string>颜色:</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="1" column="2">
+                     <widget class="QLabel" name="label_opacity_display">
+                      <property name="font">
+                       <font>
+                        <family>Arial</family>
+                        <pointsize>14</pointsize>
+                        <weight>75</weight>
+                        <bold>true</bold>
+                       </font>
+                      </property>
+                      <property name="styleSheet">
+                       <string notr="true">QLabel {
+    color: #00ff00;
+    background-color: #1e1e1e;
+    border: 1px solid #555;
+    border-radius: 5px;
+    padding: 5px;
+    min-width: 70px;
+}
+
+QLabel:disabled {
+    color: #888888;
+    background-color: #2d2d2d;
+}</string>
+                      </property>
+                      <property name="text">
+                       <string>50%</string>
+                      </property>
+                      <property name="alignment">
+                       <set>Qt::AlignCenter</set>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="2" column="0">
+                     <widget class="QLabel" name="label_line_width">
+                      <property name="font">
+                       <font>
+                        <family>Arial</family>
+                        <pointsize>14</pointsize>
+                       </font>
+                      </property>
+                      <property name="styleSheet">
+                       <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                      </property>
+                      <property name="text">
+                       <string>线宽:</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="1" column="1">
+                     <widget class="QSlider" name="slider_opacity">
+                      <property name="maximum">
+                       <number>100</number>
+                      </property>
+                      <property name="value">
+                       <number>50</number>
+                      </property>
+                      <property name="orientation">
+                       <enum>Qt::Horizontal</enum>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="1" column="0">
+                     <widget class="QLabel" name="label_opacity">
+                      <property name="font">
+                       <font>
+                        <family>Arial</family>
+                        <pointsize>14</pointsize>
+                       </font>
+                      </property>
+                      <property name="styleSheet">
+                       <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                      </property>
+                      <property name="text">
+                       <string>透明度:</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="2" column="1">
+                     <widget class="QSlider" name="slider_line_width">
+                      <property name="minimum">
+                       <number>-1</number>
+                      </property>
+                      <property name="maximum">
+                       <number>100</number>
+                      </property>
+                      <property name="value">
+                       <number>5</number>
+                      </property>
+                      <property name="orientation">
+                       <enum>Qt::Horizontal</enum>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="2" column="2">
+                     <widget class="QLabel" name="label_line_width_display">
+                      <property name="font">
+                       <font>
+                        <family>Arial</family>
+                        <pointsize>14</pointsize>
+                        <weight>75</weight>
+                        <bold>true</bold>
+                       </font>
+                      </property>
+                      <property name="styleSheet">
+                       <string notr="true">QLabel {
+    color: #00ff00;
+    background-color: #1e1e1e;
+    border: 1px solid #555;
+    border-radius: 5px;
+    padding: 5px;
+    min-width: 70px;
+}
+
+QLabel:disabled {
+    color: #888888;
+    background-color: #2d2d2d;
+}</string>
+                      </property>
+                      <property name="text">
+                       <string>5</string>
+                      </property>
+                      <property name="alignment">
+                       <set>Qt::AlignCenter</set>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+             <widget class="QGroupBox" name="groupBox_luosiROI">
+              <property name="geometry">
+               <rect>
+                <x>30</x>
+                <y>471</y>
+                <width>471</width>
+                <height>508</height>
+               </rect>
+              </property>
+              <property name="title">
+               <string>螺丝ROI检测</string>
+              </property>
+              <layout class="QVBoxLayout" name="verticalLayout_luosiROI">
+               <item>
+                <layout class="QHBoxLayout" name="horizontalLayout_luosiROI_top">
+                 <item>
+                  <widget class="QCheckBox" name="cb_lockLuosiROI">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>12</pointsize>
+                     <weight>75</weight>
+                     <bold>true</bold>
+                    </font>
+                   </property>
+                   <property name="text">
+                    <string>锁定所有参数</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QCheckBox" name="cb_enableLuosiROI">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>12</pointsize>
+                    </font>
+                   </property>
+                   <property name="text">
+                    <string>启用螺丝ROI</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QCheckBox" name="cb_luosiROI_useReachedCount">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>12</pointsize>
+                    </font>
+                   </property>
+                   <property name="text">
+                    <string>按ROI达标计数</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <widget class="QLabel" name="label_luosiROI_tip">
+                 <property name="font">
+                  <font>
+                   <family>Arial</family>
+                   <pointsize>10</pointsize>
+                  </font>
+                 </property>
+                 <property name="styleSheet">
+                  <string notr="true">QLabel {
+    color: #888888;
+}</string>
+                 </property>
+                 <property name="text">
+                  <string>提示：设置多个ROI区域，只识别区域内的螺丝（ROI为空时识别全部）</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QListWidget" name="listWidget_luosiROI"/>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="horizontalLayout_luosiROI_btns">
+                 <item>
+                  <widget class="QPushButton" name="btn_addLuosiROI">
+                   <property name="styleSheet">
+                    <string notr="true">QPushButton {
+    background-color: #2e7d32;
+}
+
+QPushButton:hover {
+    background-color: #388e3c;
+}
+
+QPushButton:pressed {
+    background-color: #1b5e20;
+}</string>
+                   </property>
+                   <property name="text">
+                    <string>添加</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QPushButton" name="btn_copyLuosiROI">
+                   <property name="styleSheet">
+                    <string notr="true">QPushButton {
+    background-color: #1976d2;
+}
+
+QPushButton:hover {
+    background-color: #1e88e5;
+}
+
+QPushButton:pressed {
+    background-color: #0d47a1;
+}</string>
+                   </property>
+                   <property name="text">
+                    <string>复制</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QPushButton" name="btn_removeLuosiROI">
+                   <property name="styleSheet">
+                    <string notr="true">QPushButton {
+    background-color: #c62828;
+}
+
+QPushButton:hover {
+    background-color: #d32f2f;
+}
+
+QPushButton:pressed {
+    background-color: #b71c1c;
+}</string>
+                   </property>
+                   <property name="text">
+                    <string>删除</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <widget class="QCheckBox" name="cb_luosiROI_enabled">
+                 <property name="font">
+                  <font>
+                   <pointsize>14</pointsize>
+                  </font>
+                 </property>
+                 <property name="text">
+                  <string>启用该ROI</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QGridLayout" name="gridLayout_luosiROI_coord">
+                 <item row="0" column="0">
+                  <widget class="QLabel" name="label_luosiROI_x">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                   </property>
+                   <property name="text">
+                    <string>ROI X:</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="0" column="1">
+                  <widget class="QSpinBox" name="spinBox_luosiROI_x">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="maximum">
+                    <number>2147483647</number>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="0" column="2">
+                  <widget class="QLabel" name="label_luosiROI_y">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                   </property>
+                   <property name="text">
+                    <string>ROI Y:</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="0" column="3">
+                  <widget class="QSpinBox" name="spinBox_luosiROI_y">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="maximum">
+                    <number>2147483647</number>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="0">
+                  <widget class="QLabel" name="label_luosiROI_w">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                   </property>
+                   <property name="text">
+                    <string>ROI W:</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="1">
+                  <widget class="QSpinBox" name="spinBox_luosiROI_w">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="maximum">
+                    <number>2147483647</number>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="2">
+                  <widget class="QLabel" name="label_luosiROI_h">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                   </property>
+                   <property name="text">
+                    <string>ROI H:</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="3">
+                  <widget class="QSpinBox" name="spinBox_luosiROI_h">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="maximum">
+                    <number>2147483647</number>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="2" column="0">
+                  <widget class="QLabel" name="label_luosiROI_color">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                   </property>
+                   <property name="text">
+                    <string>颜色:</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="2" column="1">
+                  <widget class="QPushButton" name="btn_luosiROI_color">
+                   <property name="maximumSize">
+                    <size>
+                     <width>60</width>
+                     <height>22</height>
+                    </size>
+                   </property>
+                   <property name="text">
+                    <string/>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="2" column="2">
+                  <widget class="QLabel" name="label_luosiROI_opacity">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                   </property>
+                   <property name="text">
+                    <string>透明度:</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="2" column="3">
+                  <widget class="QDoubleSpinBox" name="spinBox_luosiROI_opacity">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="maximum">
+                    <double>1.000000000000000</double>
+                   </property>
+                   <property name="singleStep">
+                    <double>0.010000000000000</double>
+                   </property>
+                   <property name="value">
+                    <double>0.500000000000000</double>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="3" column="0">
+                  <widget class="QLabel" name="label_luosiROI_lineWidth">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                   </property>
+                   <property name="text">
+                    <string>线宽:</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="3" column="1">
+                  <widget class="QSpinBox" name="spinBox_luosiROI_lineWidth">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="minimum">
+                    <number>-1</number>
+                   </property>
+                   <property name="maximum">
+                    <number>100</number>
+                   </property>
+                   <property name="value">
+                    <number>5</number>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="4" column="0">
+                  <widget class="QLabel" name="label_luosiROI_targetNum">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                   </property>
+                   <property name="text">
+                    <string>达标数量:</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="4" column="1">
+                  <widget class="QSpinBox" name="spinBox_luosiROI_targetNum">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="maximum">
+                    <number>9999</number>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="4" column="2" colspan="2">
+                  <widget class="QCheckBox" name="cb_luosiROI_lockReached">
+                   <property name="font">
+                    <font>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="text">
+                    <string>达标后锁定该ROI</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+              </layout>
+             </widget>
+            </widget>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+        <widget class="QWidget" name="tab_actionSave">
+         <attribute name="title">
+          <string>动作与保存</string>
+         </attribute>
+         <layout class="QVBoxLayout" name="vl_actionSave">
+          <item>
+           <widget class="QScrollArea" name="scrollArea_actionSave">
+            <property name="horizontalScrollBarPolicy">
+             <enum>Qt::ScrollBarAlwaysOff</enum>
+            </property>
+            <property name="widgetResizable">
+             <bool>false</bool>
+            </property>
+            <widget class="QWidget" name="scrollContents_actionSave">
+             <property name="geometry">
+              <rect>
+               <x>0</x>
+               <y>0</y>
+               <width>575</width>
+               <height>633</height>
+              </rect>
+             </property>
+             <widget class="QGroupBox" name="groupBox_actionControl">
+              <property name="geometry">
+               <rect>
+                <x>30</x>
+                <y>20</y>
+                <width>471</width>
+                <height>346</height>
+               </rect>
+              </property>
+              <property name="title">
+               <string>动作检测控制</string>
+              </property>
+              <layout class="QVBoxLayout" name="verticalLayout_actionControl">
+               <item>
+                <widget class="QCheckBox" name="cb_lockActionControl">
+                 <property name="font">
+                  <font>
+                   <family>Arial</family>
+                   <pointsize>12</pointsize>
+                   <weight>75</weight>
+                   <bold>true</bold>
+                  </font>
+                 </property>
+                 <property name="text">
+                  <string>锁定所有参数</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="horizontalLayout_actionTop">
+                 <item>
+                  <widget class="QCheckBox" name="checkBox_enableAction">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>12</pointsize>
+                    </font>
+                   </property>
+                   <property name="text">
+                    <string>启用动作检测</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QCheckBox" name="checkBox_includeActionInResult">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>12</pointsize>
+                    </font>
+                   </property>
+                   <property name="text">
+                    <string>计入结果判定</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="horizontalLayout_actionContent">
+                 <item>
+                  <layout class="QVBoxLayout" name="verticalLayout_actionItems">
+                   <item>
+                    <widget class="QCheckBox" name="checkBox_action1">
+                     <property name="font">
+                      <font>
+                       <family>Arial</family>
+                      </font>
+                     </property>
+                     <property name="text">
+                      <string>左上螺丝</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QCheckBox" name="checkBox_action2">
+                     <property name="font">
+                      <font>
+                       <family>Arial</family>
+                      </font>
+                     </property>
+                     <property name="text">
+                      <string>右上螺丝</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QCheckBox" name="checkBox_action3">
+                     <property name="font">
+                      <font>
+                       <family>Arial</family>
+                      </font>
+                     </property>
+                     <property name="text">
+                      <string>左下螺丝</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QCheckBox" name="checkBox_action4">
+                     <property name="font">
+                      <font>
+                       <family>Arial</family>
+                      </font>
+                     </property>
+                     <property name="text">
+                      <string>右下螺丝</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QCheckBox" name="checkBox_action5">
+                     <property name="font">
+                      <font>
+                       <family>Arial</family>
+                      </font>
+                     </property>
+                     <property name="text">
+                      <string>放齿轮</string>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <widget class="Line" name="line_2">
+                   <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <layout class="QVBoxLayout" name="verticalLayout_order">
+                   <item>
+                    <widget class="QCheckBox" name="checkBox_enableOrder">
+                     <property name="font">
+                      <font>
+                       <family>Arial</family>
+                       <pointsize>12</pointsize>
+                      </font>
+                     </property>
+                     <property name="text">
+                      <string>启用顺序检测</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <layout class="QHBoxLayout" name="horizontalLayout_order">
+                     <item>
+                      <widget class="QListWidget" name="listWidget_order">
+                       <property name="dragDropMode">
+                        <enum>QAbstractItemView::InternalMove</enum>
+                       </property>
+                      </widget>
+                     </item>
+                     <item>
+                      <layout class="QVBoxLayout" name="verticalLayout_orderButtons">
+                       <item>
+                        <widget class="QPushButton" name="btn_addToOrder">
+                         <property name="font">
+                          <font>
+                           <family>Arial</family>
+                           <weight>75</weight>
+                           <bold>true</bold>
+                          </font>
+                         </property>
+                         <property name="styleSheet">
+                          <string notr="true">QPushButton {
+    background-color: #2e7d32;
+}
+
+QPushButton:hover {
+    background-color: #388e3c;
+}
+
+QPushButton:pressed {
+    background-color: #1b5e20;
+}</string>
+                         </property>
+                         <property name="text">
+                          <string>添加选中</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="btn_removeFromOrder">
+                         <property name="font">
+                          <font>
+                           <family>Arial</family>
+                           <weight>75</weight>
+                           <bold>true</bold>
+                          </font>
+                         </property>
+                         <property name="styleSheet">
+                          <string notr="true">QPushButton {
+    background-color: #c62828;
+}
+
+QPushButton:hover {
+    background-color: #d32f2f;
+}
+
+QPushButton:pressed {
+    background-color: #b71c1c;
+}</string>
+                         </property>
+                         <property name="text">
+                          <string>移除选中</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="btn_clearOrder">
+                         <property name="font">
+                          <font>
+                           <family>Arial</family>
+                           <weight>75</weight>
+                           <bold>true</bold>
+                          </font>
+                         </property>
+                         <property name="styleSheet">
+                          <string notr="true">QPushButton {
+    background-color: #424242;
+}
+
+QPushButton:hover {
+    background-color: #616161;
+}
+
+QPushButton:pressed {
+    background-color: #212121;
+}</string>
+                         </property>
+                         <property name="text">
+                          <string>清空</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </item>
+                    </layout>
+                   </item>
+                  </layout>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <widget class="QLabel" name="label_orderHint">
+                 <property name="font">
+                  <font>
+                   <family>Arial</family>
+                   <pointsize>10</pointsize>
+                  </font>
+                 </property>
+                 <property name="styleSheet">
+                  <string notr="true">QLabel {
+    color: #888888;
+}</string>
+                 </property>
+                 <property name="text">
+                  <string>提示：勾选需要检测的动作 → 点击&quot;添加选中&quot; → 拖拽调整顺序</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+             <widget class="QGroupBox" name="groupBox_saveSettings">
+              <property name="geometry">
+               <rect>
+                <x>30</x>
+                <y>386</y>
+                <width>471</width>
+                <height>227</height>
+               </rect>
+              </property>
+              <property name="title">
+               <string>保存设置</string>
+              </property>
+              <layout class="QVBoxLayout" name="verticalLayout_saveSettings">
+               <item>
+                <widget class="QCheckBox" name="cb_lockSaveSettings">
+                 <property name="font">
+                  <font>
+                   <family>Arial</family>
+                   <pointsize>12</pointsize>
+                   <weight>75</weight>
+                   <bold>true</bold>
+                  </font>
+                 </property>
+                 <property name="text">
+                  <string>锁定所有参数</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QGridLayout" name="gridLayout_saveSettings">
+                 <item row="0" column="0">
+                  <widget class="QCheckBox" name="checkBox_recordVideo">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="text">
+                    <string>录制视频</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="0">
+                  <widget class="QCheckBox" name="checkBox_saveErrorVideo">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="text">
+                    <string>保存错误视频</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="1">
+                  <widget class="QCheckBox" name="checkBox_forceSaveVideo">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="text">
+                    <string>强制保存视频</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="2" column="0">
+                  <widget class="QCheckBox" name="checkBox_saveErrorLog">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="text">
+                    <string>保存错误日志</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="3" column="0">
+                  <widget class="QLabel" name="label_dayStart">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QLabel {
+    padding: 5px;
+}</string>
+                   </property>
+                   <property name="text">
+                    <string>当日起始时间:</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="3" column="1">
+                  <widget class="QTimeEdit" name="timeEdit_dayStart">
+                   <property name="font">
+                    <font>
+                     <family>Arial</family>
+                     <pointsize>14</pointsize>
+                    </font>
+                   </property>
+                   <property name="displayFormat">
+                    <string>HH:mm</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+              </layout>
+             </widget>
+            </widget>
+           </widget>
+          </item>
+         </layout>
         </widget>
        </widget>
       </item>
